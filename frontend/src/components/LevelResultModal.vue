@@ -2,7 +2,7 @@
   <el-dialog
     :model-value="visible"
     @update:model-value="emit('update:visible', $event)"
-    :title="isLastLevel ? '挑战完成！' : '本关结束'"
+    :title="isLastLevel ? $t('levelResult.challengeCompleted') : $t('levelResult.levelCompleted')"
     width="50%"
     :close-on-click-modal="false"
     @closed="close"
@@ -10,20 +10,20 @@
     <div>
       <el-result
         :icon="result.correct_count === result.total_count ? 'success' : 'warning'"
-        :title="`答对 ${result.correct_count} / ${result.total_count}`"
+        :title="`${$t('levelResult.correctAnswers')} ${result.correct_count} / ${result.total_count}`"
       >
         <template #sub-title>
-          <p>正确率: {{ ((result.correct_count / result.total_count) * 100).toFixed(0) }}%</p>
+          <p>{{ $t('levelResult.accuracy') }}: {{ ((result.correct_count / result.total_count) * 100).toFixed(0) }}%</p>
         </template>
       </el-result>
 
       <div v-if="result.trick_summary" class="trick-summary">
-        <h4>本关骗术总结</h4>
+        <h4>{{ $t('levelResult.trickSummary') }}</h4>
         <p>{{ result.trick_summary }}</p>
       </div>
 
       <div class="results-list">
-        <h4>详细结果</h4>
+        <h4>{{ $t('levelResult.detailedResults') }}</h4>
         <el-scrollbar height="200px">
           <ul>
             <li v-for="item in result.results" :key="item.email_id">
@@ -31,15 +31,15 @@
                 <component :is="item.correct ? 'Check' : 'Close'" />
               </el-icon>
               <span v-if="item.subject">{{ item.subject }}:</span>
-              <span v-else>邮件ID {{ item.email_id }}:</span>
-              <span v-if="item.correct">判断正确。</span>
+              <span v-else>{{ $t('levelResult.emailId') }} {{ item.email_id }}:</span>
+              <span v-if="item.correct">{{ $t('levelResult.judgementCorrect') }}</span>
               <span v-else>
-                判断错误。
-                <span v-if="item.is_phishing">这其实是一封钓鱼邮件。</span>
-                <span v-else>这其实是一封正常邮件。</span>
+                {{ $t('levelResult.judgementIncorrect') }}
+                <span v-if="item.is_phishing">{{ $t('levelResult.actuallyPhishing') }}</span>
+                <span v-else>{{ $t('levelResult.actuallyLegitimate') }}</span>
               </span>
               <p v-if="!item.correct && item.phishing_clue" class="clue">
-                提示: {{ item.phishing_clue }}
+                {{ $t('levelResult.hint') }}: {{ item.phishing_clue }}
               </p>
             </li>
           </ul>
@@ -47,12 +47,12 @@
       </div>
     </div>
     <template #footer>
-      <el-button @click="close">返回选关</el-button>
+      <el-button @click="close">{{ $t('levelResult.backToLevels') }}</el-button>
       <el-button v-if="!isLastLevel" type="primary" @click="next">
-        下一关
+        {{ $t('levelResult.nextLevel') }}
       </el-button>
       <el-button v-else type="success" @click="viewSummary">
-        查看游戏总结
+        {{ $t('levelResult.viewSummary') }}
       </el-button>
     </template>
   </el-dialog>
@@ -61,6 +61,9 @@
 <script setup>
 import { computed } from 'vue';
 import { Check, Close } from '@element-plus/icons-vue';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const props = defineProps({
   visible: {
@@ -79,18 +82,18 @@ const props = defineProps({
 
 const emit = defineEmits(['update:visible', 'nextLevel', 'viewSummary', 'goToLevels', 'closed']);
 
-// 当用户点击关闭按钮
+// When user clicks close button
 const close = () => {
   emit('update:visible', false);
-  emit('goToLevels'); // 添加这个事件，通知父组件跳转到选关页面
+  emit('goToLevels'); // Notify parent component to navigate to levels page
 };
 
-// 进入下一关
+// Go to next level
 const next = () => {
   emit('nextLevel');
 };
 
-// 查看总结
+// View summary
 const viewSummary = () => {
   emit('viewSummary');
 };

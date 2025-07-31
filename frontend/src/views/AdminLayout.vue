@@ -3,7 +3,7 @@
     <el-container>
       <el-aside width="200px">
         <div class="logo">
-          <h3>管理后台</h3>
+          <h3>Admin Dashboard</h3>
         </div>
         <el-menu
           router
@@ -15,15 +15,15 @@
         >
           <el-menu-item index="/admin/levels">
             <el-icon><el-icon-menu></el-icon-menu></el-icon>
-            <span>关卡管理</span>
+            <span>Level Management</span>
           </el-menu-item>
           <el-menu-item index="/admin/statistics">
             <el-icon><el-icon-data-analysis></el-icon-data-analysis></el-icon>
-            <span>数据统计</span>
+            <span>Statistics</span>
           </el-menu-item>
           <el-menu-item index="/game/levels">
             <el-icon><el-icon-back></el-icon-back></el-icon>
-            <span>返回游戏</span>
+            <span>Back to Game</span>
           </el-menu-item>
         </el-menu>
       </el-aside>
@@ -33,10 +33,10 @@
           <div class="header-content">
             <div class="breadcrumb">
               <el-breadcrumb separator="/">
-                <el-breadcrumb-item :to="{ path: '/admin' }">管理后台</el-breadcrumb-item>
-                <el-breadcrumb-item v-if="currentPath.includes('levels')">关卡管理</el-breadcrumb-item>
-                <el-breadcrumb-item v-else-if="currentPath.includes('emails')">邮件管理</el-breadcrumb-item>
-                <el-breadcrumb-item v-else-if="currentPath.includes('statistics')">数据统计</el-breadcrumb-item>
+                <el-breadcrumb-item :to="{ path: '/admin' }">Admin Dashboard</el-breadcrumb-item>
+                <el-breadcrumb-item v-if="currentPath.includes('levels')">Level Management</el-breadcrumb-item>
+                <el-breadcrumb-item v-else-if="currentPath.includes('emails')">Email Management</el-breadcrumb-item>
+                <el-breadcrumb-item v-else-if="currentPath.includes('statistics')">Statistics</el-breadcrumb-item>
               </el-breadcrumb>
             </div>
             <div class="user-info">
@@ -45,7 +45,7 @@
                 <el-button icon="el-icon-setting" circle></el-button>
                 <template #dropdown>
                   <el-dropdown-menu>
-                    <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+                    <el-dropdown-item command="logout">Logout</el-dropdown-item>
                   </el-dropdown-menu>
                 </template>
               </el-dropdown>
@@ -75,13 +75,13 @@ export default {
     const route = useRoute()
     const authStore = useAuthStore()
     
-    // 获取当前用户
+    // Get current user
     const user = computed(() => authStore.getUser)
     
-    // 获取当前路径
+    // Get current path
     const currentPath = ref(route.path)
     
-    // 获取当前激活的菜单
+    // Get currently active menu
     const activeMenu = computed(() => {
       if (route.path.includes('/admin/emails')) {
         return '/admin/levels'
@@ -89,17 +89,17 @@ export default {
       return route.path
     })
     
-    // 监听路由变化
+    // Watch for route changes
     watch(() => route.path, (newPath) => {
       currentPath.value = newPath
     })
     
-    // 下拉菜单命令处理
+    // Dropdown menu command handler
     const handleCommand = (command) => {
       if (command === 'logout') {
-        ElMessageBox.confirm('确定要退出登录吗？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+        ElMessageBox.confirm('Are you sure you want to logout?', 'Confirm', {
+          confirmButtonText: 'Confirm',
+          cancelButtonText: 'Cancel',
           type: 'warning'
         }).then(() => {
           authStore.logout()

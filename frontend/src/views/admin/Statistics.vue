@@ -1,9 +1,9 @@
 <template>
   <div class="statistics-container">
-    <h1 class="page-title">邮件错误率统计</h1>
+    <h1 class="page-title">Email Error Rate Statistics</h1>
     <p class="page-description">
-      这里展示了每封邮件被玩家判断错误的情况。错误率越高，说明该邮件的设计越具有迷惑性，值得关注。
-      这些数据可以帮助您优化关卡设计和邮件内容。
+      This shows the error rate for each email when players make judgments. Higher error rates indicate that the email design is more deceptive and worth attention.
+      This data can help you optimize level design and email content.
     </p>
     
     <div v-if="loading" class="loading-container">
@@ -22,7 +22,7 @@
                   <el-icon><DataLine /></el-icon>
                 </div>
                 <div class="summary-content">
-                  <div class="summary-title">总邮件数</div>
+                  <div class="summary-title">Total Emails</div>
                   <div class="summary-value">{{ emailStats.length }}</div>
                 </div>
               </div>
@@ -36,9 +36,9 @@
                   <el-icon><Warning /></el-icon>
                 </div>
                 <div class="summary-content">
-                  <div class="summary-title">高错误率邮件</div>
+                  <div class="summary-title">High Error Rate Emails</div>
                   <div class="summary-value">{{ highErrorRateEmails.length }}</div>
-                  <div class="summary-subtitle">错误率 > 50%</div>
+                  <div class="summary-subtitle">Error Rate > 50%</div>
                 </div>
               </div>
             </el-card>
@@ -51,9 +51,9 @@
                   <el-icon><SuccessFilled /></el-icon>
                 </div>
                 <div class="summary-content">
-                  <div class="summary-title">低错误率邮件</div>
+                  <div class="summary-title">Low Error Rate Emails</div>
                   <div class="summary-value">{{ lowErrorRateEmails.length }}</div>
-                  <div class="summary-subtitle">错误率 < 20%</div>
+                  <div class="summary-subtitle">Error Rate < 20%</div>
                 </div>
               </div>
             </el-card>
@@ -64,22 +64,22 @@
       <div class="filter-bar">
         <el-input
           v-model="searchQuery"
-          placeholder="搜索邮件..."
+          placeholder="Search emails..."
           prefix-icon="Search"
           clearable
           style="width: 300px;"
         />
         
-        <el-select v-model="typeFilter" placeholder="邮件类型" clearable style="width: 150px; margin-left: 10px;">
-          <el-option label="全部" value="" />
-          <el-option label="钓鱼邮件" value="phishing" />
-          <el-option label="正常邮件" value="normal" />
+        <el-select v-model="typeFilter" placeholder="Email Type" clearable style="width: 150px; margin-left: 10px;">
+          <el-option label="All" value="" />
+          <el-option label="Phishing" value="phishing" />
+          <el-option label="Normal" value="normal" />
         </el-select>
         
-        <el-select v-model="sortBy" placeholder="排序方式" style="width: 150px; margin-left: 10px;">
-          <el-option label="错误率 (高到低)" value="error_rate_desc" />
-          <el-option label="错误率 (低到高)" value="error_rate_asc" />
-          <el-option label="判断次数 (多到少)" value="judgement_count_desc" />
+        <el-select v-model="sortBy" placeholder="Sort By" style="width: 150px; margin-left: 10px;">
+          <el-option label="Error Rate (High to Low)" value="error_rate_desc" />
+          <el-option label="Error Rate (Low to High)" value="error_rate_asc" />
+          <el-option label="Judgment Count (High to Low)" value="judgement_count_desc" />
         </el-select>
       </div>
       
@@ -87,9 +87,9 @@
         <el-card>
           <template #header>
             <div class="card-header">
-              <h3>邮件错误率详情</h3>
+              <h3>Email Error Rate Details</h3>
               <div class="header-actions">
-                <el-tooltip content="刷新数据" placement="top">
+                <el-tooltip content="Refresh Data" placement="top">
                   <el-button circle @click="refreshData" :loading="loading" icon="Refresh"></el-button>
                 </el-tooltip>
               </div>
@@ -102,9 +102,9 @@
             stripe 
             border
             :row-class-name="tableRowClassName"
-            empty-text="暂无数据，请先让玩家体验游戏"
+            empty-text="No data available, please let players experience the game first"
           >
-            <el-table-column prop="subject" label="邮件主题" min-width="250" show-overflow-tooltip>
+            <el-table-column prop="subject" label="Email Subject" min-width="250" show-overflow-tooltip>
               <template #default="scope">
                 <div class="email-subject">
                   <el-icon v-if="scope.row.is_phishing" class="warning-icon" color="#F56C6C"><WarningFilled /></el-icon>
@@ -112,17 +112,17 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column prop="sender" label="发件人" min-width="200" show-overflow-tooltip></el-table-column>
-            <el-table-column prop="is_phishing" label="邮件类型" width="120" align="center">
+            <el-table-column prop="sender" label="Sender" min-width="200" show-overflow-tooltip></el-table-column>
+            <el-table-column prop="is_phishing" label="Email Type" width="120" align="center">
               <template #default="scope">
                 <el-tag :type="scope.row.is_phishing ? 'danger' : 'success'">
-                  {{ scope.row.is_phishing ? '钓鱼邮件' : '正常邮件' }}
+                  {{ scope.row.is_phishing ? 'Phishing' : 'Normal' }}
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="judgement_count" label="总判断次数" width="120" align="center"></el-table-column>
-            <el-table-column prop="error_count" label="错误次数" width="120" align="center"></el-table-column>
-            <el-table-column label="错误率" width="180" align="center">
+            <el-table-column prop="judgement_count" label="Total Judgments" width="120" align="center"></el-table-column>
+            <el-table-column prop="error_count" label="Error Count" width="120" align="center"></el-table-column>
+            <el-table-column label="Error Rate" width="180" align="center">
               <template #default="scope">
                 <div class="error-rate-container">
                   <el-progress 
@@ -139,9 +139,9 @@
         
         <div class="tips-section">
           <el-alert
-            title="数据解读提示"
+            title="Data Interpretation Tips"
             type="info"
-            description="错误率高的邮件表示玩家难以正确判断，可能需要调整难度或增加提示。错误率接近0的邮件可能太容易被识别，考虑增加一些迷惑性。"
+            description="Emails with high error rates indicate that players find it difficult to make correct judgments, and may need difficulty adjustments or additional hints. Emails with error rates close to 0 may be too easy to identify, consider adding some deception."
             :closable="false"
             show-icon
           />
@@ -167,19 +167,19 @@ const searchQuery = ref('');
 const typeFilter = ref('');
 const sortBy = ref('error_rate_desc');
 
-// 计算属性：高错误率邮件
+// Computed property: High error rate emails
 const highErrorRateEmails = computed(() => 
   emailStats.value.filter(email => email.error_rate > 50)
 );
 
-// 计算属性：低错误率邮件
+// Computed property: Low error rate emails
 const lowErrorRateEmails = computed(() => 
   emailStats.value.filter(email => email.error_rate < 20)
 );
 
-// 过滤和排序后的邮件列表
+// Filtered and sorted email list
 const filteredEmailStats = computed(() => {
-  // 1. 应用搜索过滤
+  // 1. Apply search filter
   let filtered = emailStats.value;
   
   if (searchQuery.value) {
@@ -190,14 +190,14 @@ const filteredEmailStats = computed(() => {
     );
   }
   
-  // 2. 应用类型过滤
+  // 2. Apply type filter
   if (typeFilter.value === 'phishing') {
     filtered = filtered.filter(email => email.is_phishing);
   } else if (typeFilter.value === 'normal') {
     filtered = filtered.filter(email => !email.is_phishing);
   }
   
-  // 3. 应用排序
+  // 3. Apply sorting
   if (sortBy.value === 'error_rate_desc') {
     filtered = [...filtered].sort((a, b) => b.error_rate - a.error_rate);
   } else if (sortBy.value === 'error_rate_asc') {
@@ -209,15 +209,15 @@ const filteredEmailStats = computed(() => {
   return filtered;
 });
 
-// 获取错误率颜色
+// Get error rate color
 const getErrorRateColor = (rate) => {
-  if (rate > 70) return '#F56C6C'; // 高错误率 - 红色
-  if (rate > 50) return '#E6A23C'; // 中高错误率 - 橙色
-  if (rate > 30) return '#409EFF'; // 中等错误率 - 蓝色
-  return '#67C23A'; // 低错误率 - 绿色
+  if (rate > 70) return '#F56C6C'; // High error rate - red
+  if (rate > 50) return '#E6A23C'; // Medium high error rate - orange
+  if (rate > 30) return '#409EFF'; // Medium error rate - blue
+  return '#67C23A'; // Low error rate - green
 };
 
-// 表格行样式
+// Table row style
 const tableRowClassName = ({ row }) => {
   if (row.error_rate > 70) {
     return 'error-row-high';
@@ -228,18 +228,18 @@ const tableRowClassName = ({ row }) => {
   return '';
 };
 
-// 刷新数据
+// Refresh data
 const refreshData = async () => {
   try {
     const { success, message } = await adminStore.fetchEmailStats();
     if (!success) {
-      ElMessage.error(message || '获取数据失败');
+      ElMessage.error(message || 'Failed to get data');
     } else {
-      ElMessage.success('数据已刷新');
+      ElMessage.success('Data refreshed');
     }
   } catch (error) {
-    ElMessage.error('刷新数据时发生错误');
-    console.error('刷新数据错误:', error);
+    ElMessage.error('Error refreshing data');
+    console.error('Error refreshing data:', error);
   }
 };
 

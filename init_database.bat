@@ -1,19 +1,19 @@
 @echo off
 chcp 65001 > nul
-echo [DATABASE] 钓鱼邮件识别教学游戏 - 数据库初始化
+echo [DATABASE] Phishing Email Recognition Teaching Game - Database Initialization
 echo.
 
 cd /d "%~dp0backend"
 
-echo [INFO] 正在初始化数据库...
+echo [INFO] Initializing database...
 python init_db.py
 if %errorlevel% neq 0 (
-    echo [ERROR] 数据库初始化失败
+    echo [ERROR] Database initialization failed
     pause
     exit /b 1
 )
-echo [SUCCESS] 数据库初始化完成
+echo [SUCCESS] Database initialization completed
 echo.
-echo [INFO] 数据库已重置并填充初始数据
+echo [INFO] Database has been reset and populated with initial data
 echo.
 pause

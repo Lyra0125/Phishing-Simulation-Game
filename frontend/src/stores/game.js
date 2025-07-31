@@ -1,17 +1,20 @@
 import { defineStore } from 'pinia'
 import http from '@/utils/http'
 import { useAuthStore } from './auth'
+import i18n from '@/i18n'
 
 export const useGameStore = defineStore('game', {
   state: () => ({
     levels: [],
     currentLevel: null,
     emails: [],
+    rawEmails: [], // 用于存储从后端获取的原始邮件列表
     readEmails: new Set(),
     trashEmails: new Set(),
     selectedEmail: null,
     gameResult: null,
     summary: null,
+    emailArrivalTimer: null, // 用于管理邮件到达的定时器
     loading: false,
     error: null
   }),
@@ -53,12 +56,27 @@ export const useGameStore = defineStore('game', {
         this.error = null
         
         const response = await http.get('/api/game/levels')
-        this.levels = response.data
+        
+        // Process level data to use English translations
+        this.levels = response.data.map(level => {
+          // Map level ID to the corresponding i18n key
+          const levelId = level.id;
+          
+          // Use i18n translations for level name and description if available
+          const translatedName = i18n.global.t(`levelSelect.levels.${levelId}.name`);
+          const translatedDescription = i18n.global.t(`levelSelect.levels.${levelId}.description`);
+          
+          return {
+            ...level,
+            name: translatedName !== `levelSelect.levels.${levelId}.name` ? translatedName : level.name,
+            description: translatedDescription !== `levelSelect.levels.${levelId}.description` ? translatedDescription : level.description
+          };
+        });
         
         return { success: true, levels: this.levels }
       } catch (error) {
-        console.error('获取关卡失败:', error)
-        this.error = error.response?.data?.detail || '获取关卡失败'
+        console.error('Failed to fetch levels:', error)
+        this.error = error.response?.data?.detail || 'Failed to fetch levels'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
@@ -76,6 +94,7 @@ export const useGameStore = defineStore('game', {
         this.trashEmails = new Set()
         this.selectedEmail = null
         this.gameResult = null
+        this.emails = [] // 先清空邮件
         
         // 获取关卡信息
         const levelIndex = this.levels.findIndex(level => level.id === parseInt(levelId))
@@ -93,9 +112,21 @@ export const useGameStore = defineStore('game', {
         
         // 获取邮件列表
         const response = await http.get(`/api/game/levels/${levelId}/emails`)
-        this.emails = response.data
+        this.rawEmails = response.data // 存储原始邮件
         
-        return { success: true, emails: this.emails }
+        // 模拟邮件逐个到达
+        this.emailArrivalTimer = setInterval(() => {
+          if (this.rawEmails.length > 0) {
+            // 从 rawEmails 中取出一封邮件，并添加到 emails 数组中
+            this.emails.push(this.rawEmails.shift())
+          } else {
+            // 如果所有邮件都已加载，清除定时器
+            clearInterval(this.emailArrivalTimer)
+            this.emailArrivalTimer = null
+          }
+        }, 1500) // 每1.5秒一封邮件
+        
+        return { success: true }
       } catch (error) {
         console.error('获取关卡邮件失败:', error)
         this.error = error.response?.data?.detail || '获取关卡邮件失败'
@@ -232,8 +263,15 @@ export const useGameStore = defineStore('game', {
     
     // 重置游戏状态
     resetGameState() {
+      // 清除邮件到达定时器
+      if (this.emailArrivalTimer) {
+        clearInterval(this.emailArrivalTimer)
+        this.emailArrivalTimer = null
+      }
+      
       this.currentLevel = null
       this.emails = []
+      this.rawEmails = []
       this.readEmails = new Set()
       this.trashEmails = new Set()
       this.selectedEmail = null

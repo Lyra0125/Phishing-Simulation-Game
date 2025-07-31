@@ -14,7 +14,7 @@ export const useAdminStore = defineStore('admin', {
   }),
   
   actions: {
-    // 获取所有关卡（管理员视图）
+    // Get all levels (admin view)
     async fetchLevels() {
       try {
         this.loading = true
@@ -25,15 +25,15 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, levels: this.levels, data: response.data }
       } catch (error) {
-        console.error('获取关卡失败:', error)
-        this.error = error.response?.data?.detail || '获取关卡失败'
+        console.error('Failed to fetch levels:', error)
+        this.error = error.response?.data?.detail || 'Failed to fetch levels'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 创建新关卡
+    // Create new level
     async createLevel(levelData) {
       try {
         this.loading = true
@@ -44,15 +44,15 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, data: response.data }
       } catch (error) {
-        console.error('创建关卡失败:', error)
-        this.error = error.response?.data?.detail || '创建关卡失败'
+        console.error('Failed to create level:', error)
+        this.error = error.response?.data?.detail || 'Failed to create level'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 更新关卡
+    // Update level
     async updateLevel(levelData) {
       try {
         this.loading = true
@@ -66,15 +66,15 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, data: response.data }
       } catch (error) {
-        console.error('更新关卡失败:', error)
-        this.error = error.response?.data?.detail || '更新关卡失败'
+        console.error('Failed to update level:', error)
+        this.error = error.response?.data?.detail || 'Failed to update level'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 删除关卡
+    // Delete level
     async deleteLevel(levelId) {
       try {
         this.loading = true
@@ -85,15 +85,15 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true }
       } catch (error) {
-        console.error('删除关卡失败:', error)
-        this.error = error.response?.data?.detail || '删除关卡失败'
+        console.error('Failed to delete level:', error)
+        this.error = error.response?.data?.detail || 'Failed to delete level'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 获取关卡下的所有邮件
+    // Get all emails under a level
     async fetchLevelEmails(levelId) {
       try {
         this.loading = true
@@ -104,8 +104,8 @@ export const useAdminStore = defineStore('admin', {
         
         return this.emails
       } catch (error) {
-        console.error('获取邮件失败:', error)
-        this.error = error.response?.data?.detail || '获取邮件失败'
+        console.error('Failed to fetch emails:', error)
+        this.error = error.response?.data?.detail || 'Failed to fetch emails'
         this.emails = []
         return []
       } finally {
@@ -113,7 +113,7 @@ export const useAdminStore = defineStore('admin', {
       }
     },
     
-    // 创建新邮件
+    // Create new email
     async createEmail(emailData) {
       try {
         this.loading = true
@@ -121,20 +121,20 @@ export const useAdminStore = defineStore('admin', {
         
         const response = await http.post('/api/admin/emails', emailData)
         
-        // 更新本地邮件列表
+        // Update local email list
         await this.fetchLevelEmails(emailData.level_id)
         
         return { success: true, email: response.data }
       } catch (error) {
-        console.error('创建邮件失败:', error)
-        this.error = error.response?.data?.detail || '创建邮件失败'
+        console.error('Failed to create email:', error)
+        this.error = error.response?.data?.detail || 'Failed to create email'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 更新邮件
+    // Update email
     async updateEmail(emailId, emailData) {
       try {
         this.loading = true
@@ -142,7 +142,7 @@ export const useAdminStore = defineStore('admin', {
         
         const response = await http.put(`/api/admin/emails/${emailId}`, emailData)
         
-        // 更新本地邮件列表
+        // Update local email list
         const levelId = this.emails.find(email => email.id === emailId)?.level_id
         if (levelId) {
           await this.fetchLevelEmails(levelId)
@@ -150,41 +150,41 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, email: response.data }
       } catch (error) {
-        console.error('更新邮件失败:', error)
-        this.error = error.response?.data?.detail || '更新邮件失败'
+        console.error('Failed to update email:', error)
+        this.error = error.response?.data?.detail || 'Failed to update email'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 删除邮件
+    // Delete email
     async deleteEmail(emailId) {
       try {
         this.loading = true
         this.error = null
         
-        // 保存当前邮件所属关卡ID
+        // Save the level ID of the current email
         const levelId = this.emails.find(email => email.id === emailId)?.level_id
         
         await http.delete(`/api/admin/emails/${emailId}`)
         
-        // 更新本地邮件列表
+        // Update local email list
         if (levelId) {
           await this.fetchLevelEmails(levelId)
         }
         
         return { success: true }
       } catch (error) {
-        console.error('删除邮件失败:', error)
-        this.error = error.response?.data?.detail || '删除邮件失败'
+        console.error('Failed to delete email:', error)
+        this.error = error.response?.data?.detail || 'Failed to delete email'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 获取邮件错误率统计
+    // Get email error rate statistics
     async fetchEmailStatistics() {
       try {
         this.loading = true
@@ -195,15 +195,15 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, statistics: this.statistics }
       } catch (error) {
-        console.error('获取统计信息失败:', error)
-        this.error = error.response?.data?.detail || '获取统计信息失败'
+        console.error('Failed to fetch statistics:', error)
+        this.error = error.response?.data?.detail || 'Failed to fetch statistics'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
       }
     },
     
-    // 获取总体统计数据
+    // Get overall statistics
     async fetchOverallStatistics() {
       try {
         this.loading = true
@@ -214,8 +214,8 @@ export const useAdminStore = defineStore('admin', {
         
         return { success: true, statistics: this.overallStats }
       } catch (error) {
-        console.error('获取总体统计信息失败:', error)
-        this.error = error.response?.data?.detail || '获取总体统计信息失败'
+        console.error('Failed to fetch overall statistics:', error)
+        this.error = error.response?.data?.detail || 'Failed to fetch overall statistics'
         return { success: false, message: this.error }
       } finally {
         this.loading = false
@@ -230,8 +230,8 @@ export const useAdminStore = defineStore('admin', {
         this.emailStats = response.data || [];
         return { success: true };
       } catch (error) {
-        console.error('获取邮件统计失败:', error);
-        this.error = error.response?.data?.detail || '获取邮件统计失败';
+        console.error('Failed to fetch email statistics:', error);
+        this.error = error.response?.data?.detail || 'Failed to fetch email statistics';
         return { success: false, message: this.error };
       } finally {
         this.loading = false;

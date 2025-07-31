@@ -30,7 +30,7 @@
       
       <!-- 恢复按钮（仅在垃圾箱中显示） -->
       <div v-if="isInTrash" class="email-restore-btn" @click.stop="handleRestore">
-        <el-tooltip content="恢复至收件箱" placement="left">
+        <el-tooltip :content="$t('gameplay.emailActions.restore')" placement="left">
           <el-icon><el-icon-top-right /></el-icon>
         </el-tooltip>
       </div>
@@ -40,6 +40,7 @@
 
 <script>
 import { ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 export default {
   name: 'EmailItem',
@@ -66,6 +67,7 @@ export default {
   emits: ['click', 'dragstart', 'restore'],
   
   setup(props, { emit }) {
+    const { t } = useI18n();
     const isDragging = ref(false);
     const showDragHint = ref(false);
     
@@ -81,7 +83,14 @@ export default {
     const getFormattedDate = () => {
       // 在实际应用中，这里会使用邮件的收到日期
       // 这里我们只是模拟随机的日期字符串
-      const dates = ['今天', '昨天', '周一', '周二', '6月12日', '6月10日'];
+      const dates = [
+        t('gameplay.emailDates.today'), 
+        t('gameplay.emailDates.yesterday'), 
+        t('gameplay.emailDates.monday'), 
+        t('gameplay.emailDates.tuesday'),
+        t('gameplay.emailDates.june12'),
+        t('gameplay.emailDates.june10')
+      ];
       const randomIndex = Math.floor(Math.random() * dates.length);
       return dates[randomIndex];
     };

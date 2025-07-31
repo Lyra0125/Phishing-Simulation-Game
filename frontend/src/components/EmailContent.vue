@@ -19,8 +19,8 @@
           <!-- 收件人信息 -->
           <div class="email-recipients">
             <div class="recipient-item">
-              <span class="label">收件人：</span>
-              <span class="value">我</span>
+              <span class="label">{{ $t('email.recipient') }}：</span>
+              <span class="value">{{ $t('gameplay.me') }}</span>
             </div>
           </div>
         </div>
@@ -29,15 +29,15 @@
         <div class="email-toolbar">
           <div class="toolbar-button" @click="animateButtonClick">
             <el-icon><el-icon-reply /></el-icon>
-            <span>回复</span>
+            <span>{{ $t('gameplay.emailActions.reply') }}</span>
           </div>
           <div class="toolbar-button" @click="animateButtonClick">
             <el-icon><el-icon-share /></el-icon>
-            <span>转发</span>
+            <span>{{ $t('gameplay.emailActions.forward') }}</span>
           </div>
           <div class="toolbar-button" @click="animateButtonClick">
             <el-icon><el-icon-delete /></el-icon>
-            <span>删除</span>
+            <span>{{ $t('common.delete') }}</span>
           </div>
         </div>
         
@@ -51,7 +51,7 @@
         <div class="empty-state-icon">
           <el-icon><el-icon-message /></el-icon>
         </div>
-        <div class="empty-state-text">请选择一封邮件查看内容</div>
+        <div class="empty-state-text">{{ $t('gameplay.selectEmailToView') }}</div>
       </div>
     </transition>
   </div>
@@ -59,6 +59,7 @@
 
 <script>
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'EmailContent',
@@ -71,6 +72,8 @@ export default {
   },
   
   setup(props) {
+    const { t, locale } = useI18n();
+    
     // 格式化邮件内容，将换行符转换为HTML标签
     const formattedContent = computed(() => {
       if (!props.email) return ''
@@ -112,12 +115,24 @@ export default {
     // 生成随机日期（用于演示）
     const getRandomDate = () => {
       const today = new Date()
-      const dates = [
-        `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
-        `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate() - 1}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
-        `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate() - 2}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`
-      ]
-      return dates[Math.floor(Math.random() * dates.length)]
+      
+      // 根据当前语言选择日期格式
+      if (locale.value === 'zh') {
+        const dates = [
+          `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
+          `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate() - 1}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
+          `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate() - 2}日 ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`
+        ]
+        return dates[Math.floor(Math.random() * dates.length)]
+      } else {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        const dates = [
+          `${months[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()} ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')} ${Math.random() > 0.5 ? 'AM' : 'PM'}`,
+          `${months[today.getMonth()]} ${today.getDate() - 1}, ${today.getFullYear()} ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')} ${Math.random() > 0.5 ? 'AM' : 'PM'}`,
+          `${months[today.getMonth()]} ${today.getDate() - 2}, ${today.getFullYear()} ${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')} ${Math.random() > 0.5 ? 'AM' : 'PM'}`
+        ]
+        return dates[Math.floor(Math.random() * dates.length)]
+      }
     }
     
     // 为发件人生成随机但一致的头像颜色

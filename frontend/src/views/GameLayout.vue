@@ -4,7 +4,7 @@
       <el-header height="60px">
         <div class="header-content">
           <div class="logo">
-            <h2>钓鱼邮件识别游戏</h2>
+            <h2>{{ $t('app.name') }}</h2>
           </div>
           <div class="user-info">
             <span v-if="user">{{ user.username }}</span>
@@ -12,9 +12,9 @@
               <el-button icon="el-icon-setting" circle></el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item command="summary">查看总结</el-dropdown-item>
-                  <el-dropdown-item command="logout">退出登录</el-dropdown-item>
-                  <el-dropdown-item v-if="isAdmin" command="admin">管理后台</el-dropdown-item>
+                  <el-dropdown-item command="summary">{{ $t('game.summary') }}</el-dropdown-item>
+                  <el-dropdown-item command="logout">{{ $t('auth.logout') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="isAdmin" command="admin">{{ $t('admin.dashboard') }}</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -25,12 +25,6 @@
       <el-main>
         <router-view />
       </el-main>
-      
-      <el-footer height="40px">
-        <div class="footer-content">
-          <p>© 2023 钓鱼邮件识别教学游戏 | 提升网络安全意识</p>
-        </div>
-      </el-footer>
     </el-container>
   </div>
 </template>
@@ -40,6 +34,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'GameLayout',
@@ -47,6 +42,7 @@ export default {
   setup() {
     const router = useRouter()
     const authStore = useAuthStore()
+    const { t } = useI18n()
     
     // 获取当前用户
     const user = computed(() => authStore.getUser)
@@ -64,9 +60,9 @@ export default {
           router.push('/admin')
           break
         case 'logout':
-          ElMessageBox.confirm('确定要退出登录吗？', '提示', {
-            confirmButtonText: '确定',
-            cancelButtonText: '取消',
+          ElMessageBox.confirm(t('auth.confirmLogout'), t('common.confirm'), {
+            confirmButtonText: t('common.confirm'),
+            cancelButtonText: t('common.cancel'),
             type: 'warning'
           }).then(() => {
             authStore.logout()
@@ -125,18 +121,5 @@ export default {
   padding: 20px;
   background-color: #f5f7fa;
   overflow-y: auto;
-}
-
-.el-footer {
-  background-color: #f5f7fa;
-  color: #606266;
-  text-align: center;
-  line-height: 40px;
-  border-top: 1px solid #dcdfe6;
-}
-
-.footer-content p {
-  margin: 0;
-  font-size: 12px;
 }
 </style> 

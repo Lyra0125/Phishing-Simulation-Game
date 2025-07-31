@@ -2,11 +2,11 @@
   <div class="not-found-container">
     <div class="not-found-content">
       <h1 class="error-code">404</h1>
-      <h2 class="error-title">页面未找到</h2>
-      <p class="error-description">抱歉，您访问的页面不存在或已被移除。</p>
+      <h2 class="error-title">Page Not Found</h2>
+      <p class="error-description">Sorry, the page you are looking for does not exist or has been removed.</p>
       <div class="actions">
-        <el-button type="primary" @click="goHome">返回首页</el-button>
-        <el-button @click="goBack">返回上一页</el-button>
+        <el-button type="primary" @click="goHome">Back to Home</el-button>
+        <el-button @click="goBack">Go Back</el-button>
       </div>
     </div>
   </div>
@@ -21,12 +21,12 @@ export default {
   setup() {
     const router = useRouter()
     
-    // 返回首页
+    // Go to home page
     const goHome = () => {
       router.push('/')
     }
     
-    // 返回上一页
+    // Go back to previous page
     const goBack = () => {
       router.go(-1)
     }

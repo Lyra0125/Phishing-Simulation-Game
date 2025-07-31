@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
-// 路由配置
+// Routes configuration
 const routes = [
   {
     path: '/',
@@ -84,31 +84,31 @@ const routes = [
   }
 ]
 
-// 创建路由实例
+// Create router instance
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes
 })
 
-// 全局前置守卫
+// Global navigation guard
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
   const isLoggedIn = authStore.isLoggedIn
   const isAdmin = authStore.isAdmin
   
-  // 需要登录的页面
+  // Pages that require login
   if (to.meta.requiresAuth && !isLoggedIn) {
     next({ name: 'Login', query: { redirect: to.fullPath } })
     return
   }
   
-  // 需要管理员权限的页面
+  // Pages that require admin privileges
   if (to.meta.requiresAdmin && !isAdmin) {
     next({ name: 'Start' })
     return
   }
   
-  // 已登录用户访问登录或注册页面时重定向到游戏页面
+  // Redirect logged-in users away from login/register pages
   if (isLoggedIn && (to.name === 'Login' || to.name === 'Register')) {
     next({ name: 'LevelSelect' })
     return

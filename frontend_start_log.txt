@@ -1,0 +1,4 @@
+[周五 2025/07/25 10:15:41.47] Starting frontend 
+[周五 2025/07/25 10:15:41.47] Switched to directory: C:\Users\zeiy\Desktop\game\frontend 
+[周五 2025/07/25 10:19:02.15] npm install successful 
+[周五 2025/07/25 10:19:02.16] Starting Vue service 

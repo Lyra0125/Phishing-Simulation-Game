@@ -5,9 +5,11 @@
 """
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import logging
+import os
 
 from . import config
 from .routers import auth_router, game_router, admin_router
@@ -43,6 +45,14 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(game_router)
 app.include_router(admin_router)
+
+# Create static directory for uploads if it doesn't exist
+static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
+uploads_dir = os.path.join(static_dir, "uploads")
+os.makedirs(uploads_dir, exist_ok=True)
+
+# Mount static files directory
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
 @app.get("/")

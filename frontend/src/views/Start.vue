@@ -2,13 +2,13 @@
   <div class="start-container">
     <div class="content">
       <div class="header">
-        <h1 class="title">火眼金睛 - 钓鱼邮件大挑战</h1>
-        <p class="subtitle">提升您的网络安全意识，学会识别钓鱼邮件</p>
+        <h1 class="title">{{ $t('app.name') }}</h1>
+        <p class="subtitle">{{ $t('app.subtitle') }}</p>
       </div>
       
       <div class="description">
-        <p>在这个充满网络威胁的时代，钓鱼邮件是最常见的网络攻击方式之一。通过本游戏，您将学习如何识别各种类型的钓鱼邮件，保护自己免受网络诈骗的侵害。</p>
-        <p>游戏规则简单：阅读邮件，判断是否为钓鱼邮件。如果您认为是钓鱼邮件，将其拖入垃圾桶；如果是正常邮件，则保留在收件箱中。</p>
+        <p>{{ $t('start.description1') }}</p>
+        <p>{{ $t('start.description2') }}</p>
       </div>
       
       <div class="actions">
@@ -18,14 +18,14 @@
           @click="startGame"
           class="start-button pulse-button"
         >
-          开始挑战
+          {{ $t('start.startButton') }}
         </el-button>
       </div>
     </div>
     
     <div class="image-container">
       <div class="animation-wrapper">
-        <img v-if="hasImage" src="@/assets/phishing-illustration.png" alt="钓鱼邮件示意图" class="main-image" />
+        <img v-if="hasImage" src="@/assets/phishing-illustration.png" :alt="$t('start.imageAlt')" class="main-image" />
         <div v-else class="fallback-animation">
           <div class="email-icon">
             <div class="email-body"></div>
@@ -41,6 +41,7 @@
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'StartView',
@@ -49,23 +50,24 @@ export default {
     const router = useRouter()
     const authStore = useAuthStore()
     const hasImage = ref(true)
+    const { t } = useI18n()
     
-    // 检查图片是否存在
-    onMounted(() => {
-      const img = new Image()
-      img.src = require('@/assets/phishing-illustration.png')
-      img.onerror = () => {
-        hasImage.value = false
-      }
-    })
+    // Check if image exists
+    // onMounted(() => {
+    //   const img = new Image()
+    //   img.src = require('@/assets/phishing-illustration.png')
+    //   img.onerror = () => {
+    //     hasImage.value = false
+    //   }
+    // })
     
-    // 开始游戏按钮点击处理函数
+    // Start game button click handler
     const startGame = () => {
-      // 如果已登录，直接进入游戏
+      // If logged in, go directly to game
       if (authStore.isLoggedIn) {
         router.push('/game/levels')
       } else {
-        // 否则跳转到登录页
+        // Otherwise redirect to login page
         router.push('/login')
       }
     }
@@ -210,7 +212,7 @@ export default {
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
-/* 无图片时的备用动画 */
+/* Fallback animation when no image */  
 .fallback-animation {
   width: 300px;
   height: 300px;
@@ -269,7 +271,7 @@ export default {
   }
 }
 
-/* 响应式布局 */
+/* Responsive layout */
 @media (max-width: 768px) {
   .start-container {
     flex-direction: column;

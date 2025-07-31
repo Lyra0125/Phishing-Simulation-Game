@@ -33,3 +33,914 @@
 2025-07-04 18:47:25,255 - app.routers.admin - INFO - 管理员 admin 请求邮件错误率统计
 2025-07-04 18:47:37,176 - app.routers.auth - INFO - 用户登录请求: admin
 2025-07-04 18:47:37,591 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-04 18:51:38,939 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-04 18:51:38,941 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-04 18:51:38,941 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-04 18:51:38,941 - __main__ - INFO - 启动服务器...
+2025-07-04 18:52:22,110 - app.routers.auth - INFO - 用户注册请求: asd, 1151123638@qq.com
+2025-07-04 18:52:22,454 - app.routers.auth - INFO - 用户注册成功: asd
+2025-07-04 18:52:22,472 - app.routers.auth - INFO - 用户登录请求: asd
+2025-07-04 18:52:22,816 - app.routers.auth - INFO - 用户登录成功: asd, 是管理员=False
+2025-07-04 18:52:44,350 - app.routers.game - INFO - 用户 asd 提交关卡 1 的结果
+2025-07-04 18:52:44,395 - app.crud.player_record - INFO - 创建了玩家记录: user_id=2, level_id=1, score=4/6
+2025-07-04 18:52:44,397 - app.routers.game - INFO - 用户 asd 完成关卡 1，得分: 4/6
+2025-07-04 18:53:11,761 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-04 18:53:12,064 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-04 18:53:14,794 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:14,796 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-04 18:53:22,498 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:22,499 - app.routers.admin - INFO - 管理员 admin 创建新关卡: asd
+2025-07-04 18:53:22,535 - app.crud.level - INFO - 创建了新关卡: asd (order: 1)
+2025-07-04 18:53:22,555 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:22,556 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-04 18:53:23,464 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:23,464 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-04 18:53:23,475 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:23,476 - app.routers.admin - INFO - 管理员 admin 获取关卡 ID=6 的邮件列表
+2025-07-04 18:53:35,986 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:35,987 - app.routers.admin - INFO - 管理员 admin 创建新邮件: asd (关卡ID=6)
+2025-07-04 18:53:36,026 - app.crud.email - INFO - 创建了新邮件: asd (level_id: 6)
+2025-07-04 18:53:36,042 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:36,043 - app.routers.admin - INFO - 管理员 admin 获取关卡 ID=6 的邮件列表
+2025-07-04 18:53:36,062 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:36,063 - app.routers.admin - INFO - 管理员 admin 获取关卡 ID=6 的邮件列表
+2025-07-04 18:53:42,933 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:42,934 - app.routers.admin - INFO - 管理员 admin 更新邮件 ID=36
+2025-07-04 18:53:42,972 - app.crud.email - INFO - 更新了邮件: ID=36
+2025-07-04 18:53:42,994 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:42,996 - app.routers.admin - INFO - 管理员 admin 获取关卡 ID=6 的邮件列表
+2025-07-04 18:53:43,010 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:43,011 - app.routers.admin - INFO - 管理员 admin 获取关卡 ID=6 的邮件列表
+2025-07-04 18:53:50,784 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:50,786 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-04 18:53:52,493 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:53:52,494 - app.routers.admin - INFO - 管理员 admin 请求邮件错误率统计
+2025-07-04 18:54:01,561 - app.dependencies - INFO - 管理员访问: admin
+2025-07-04 18:54:01,562 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-04 18:54:07,769 - app.routers.game - INFO - 用户 admin 提交关卡 6 的结果
+2025-07-04 18:54:07,791 - app.crud.player_record - INFO - 创建了玩家记录: user_id=1, level_id=6, score=1/1
+2025-07-04 18:54:07,792 - app.routers.game - INFO - 用户 admin 完成关卡 6，得分: 1/1
+2025-07-09 11:17:23,641 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 11:17:23,642 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 11:17:23,642 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 11:17:23,642 - __main__ - INFO - 启动服务器...
+2025-07-09 11:19:31,972 - app.routers.auth - INFO - 用户注册请求: lllll, lllll@qq.com
+2025-07-09 11:19:31,996 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "E:\tools\python\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-09 11:19:32,252 - app.routers.auth - INFO - 用户注册成功: lllll
+2025-07-09 11:19:32,262 - app.routers.auth - INFO - 用户登录请求: lllll
+2025-07-09 11:19:32,473 - app.routers.auth - INFO - 用户登录成功: lllll, 是管理员=False
+2025-07-09 11:43:04,598 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-09 11:43:04,804 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-09 11:46:57,022 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-09 11:46:57,230 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-09 11:50:12,676 - app.routers.auth - INFO - 用户登录请求: lllll
+2025-07-09 11:50:12,893 - app.routers.auth - INFO - 用户登录成功: lllll, 是管理员=False
+2025-07-09 11:52:10,033 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 11:52:10,034 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 11:52:10,034 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 11:52:10,034 - __main__ - INFO - 启动服务器...
+2025-07-09 11:53:54,107 - app.dependencies - WARNING - 未找到令牌中指定的用户: lllll
+2025-07-09 11:54:08,137 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-09 11:54:08,139 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "E:\tools\python\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-09 11:54:08,380 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-09 11:54:23,090 - app.routers.game - INFO - 用户 admin 提交关卡 4 的结果
+2025-07-09 11:54:23,094 - app.routers.game - WARNING - 用户 admin 提交的邮件数量与关卡不符
+2025-07-09 12:04:28,028 - app.routers.auth - INFO - 用户注册请求: aaaaaaaa, aaaaaaaa@qq.com
+2025-07-09 12:04:28,281 - app.routers.auth - INFO - 用户注册成功: aaaaaaaa
+2025-07-09 12:04:28,302 - app.routers.auth - INFO - 用户登录请求: aaaaaaaa
+2025-07-09 12:04:28,525 - app.routers.auth - INFO - 用户登录成功: aaaaaaaa, 是管理员=False
+2025-07-09 16:10:00,107 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 16:10:00,107 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 16:10:00,107 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 16:10:00,107 - __main__ - INFO - 启动服务器...
+2025-07-09 16:11:50,706 - app.dependencies - WARNING - 未找到令牌中指定的用户: aaaaaaaa
+2025-07-09 16:12:04,247 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-09 16:12:04,252 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "E:\tools\python\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-09 16:12:04,475 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-09 16:22:16,186 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-09 16:22:16,407 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-09 10:12:09,465 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:12:09,465 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:12:09,465 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:12:09,465 - __main__ - INFO - 启动服务器...
+2025-07-09 10:13:17,578 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:13:17,578 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:13:17,578 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:13:17,579 - __main__ - INFO - 启动服务器...
+2025-07-09 10:14:17,466 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:14:17,466 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:14:17,466 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:14:17,466 - __main__ - INFO - 启动服务器...
+2025-07-09 10:15:23,722 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:15:23,723 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:15:23,723 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:15:23,723 - __main__ - INFO - 启动服务器...
+2025-07-09 10:16:31,262 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:16:31,262 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:16:31,263 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:16:31,263 - __main__ - INFO - 启动服务器...
+2025-07-09 10:17:24,565 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:17:24,565 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:17:24,566 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:17:24,566 - __main__ - INFO - 启动服务器...
+2025-07-09 10:19:55,342 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:19:55,342 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:19:55,342 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:19:55,342 - __main__ - INFO - 启动服务器...
+2025-07-09 10:21:15,793 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:21:15,793 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:21:15,793 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:21:15,794 - __main__ - INFO - 启动服务器...
+2025-07-09 10:25:01,998 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-09 10:25:01,998 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-09 10:25:01,999 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-09 10:25:01,999 - __main__ - INFO - 启动服务器...
+2025-07-10 11:01:05,441 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 11:01:05,442 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 11:01:05,442 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 11:01:05,442 - __main__ - INFO - 启动服务器...
+2025-07-10 11:02:11,746 - app.dependencies - WARNING - JWT令牌验证失败: Signature has expired.
+2025-07-10 11:12:21,645 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 11:12:21,646 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 11:12:21,646 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 11:12:21,646 - __main__ - INFO - 启动服务器...
+2025-07-10 11:14:16,848 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 11:14:16,849 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 11:14:16,849 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 11:14:16,850 - __main__ - INFO - 启动服务器...
+2025-07-10 11:15:24,283 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 11:15:24,297 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-10 11:15:24,506 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-10 11:21:20,329 - app.routers.game - INFO - 用户 admin 提交关卡 1 的结果
+2025-07-10 11:21:20,342 - app.crud.player_record - INFO - 创建了玩家记录: user_id=1, level_id=1, score=3/6
+2025-07-10 11:21:20,344 - app.routers.game - INFO - 用户 admin 完成关卡 1，得分: 3/6
+2025-07-10 11:25:02,356 - app.dependencies - INFO - 管理员访问: admin
+2025-07-10 11:25:02,357 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-10 11:25:04,689 - app.dependencies - INFO - 管理员访问: admin
+2025-07-10 11:25:04,690 - app.routers.admin - INFO - 管理员 admin 请求邮件错误率统计
+2025-07-10 18:43:33,327 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 18:43:33,328 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 18:43:33,328 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 18:43:33,328 - __main__ - INFO - 启动服务器...
+2025-07-10 18:43:33,782 - watchfiles.main - INFO - 5 changes detected
+2025-07-10 18:43:34,386 - watchfiles.main - INFO - 9 changes detected
+2025-07-10 18:43:34,839 - watchfiles.main - INFO - 14 changes detected
+2025-07-10 18:44:17,143 - app.dependencies - WARNING - JWT令牌验证失败: The specified alg value is not allowed
+2025-07-10 18:44:32,791 - app.main - INFO - 访问根路径
+2025-07-10 18:45:32,761 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 18:45:32,761 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 18:45:32,761 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 18:45:32,761 - __main__ - INFO - 启动服务器...
+2025-07-10 18:46:06,239 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:46:06,250 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\zeiy\AppData\Roaming\Python\Python310\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-10 18:46:06,467 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:46:07,421 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:46:07,626 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:46:12,879 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:46:13,082 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:46:25,318 - watchfiles.main - INFO - 1 change detected
+2025-07-10 18:46:48,185 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 18:46:48,186 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 18:46:48,186 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 18:46:48,186 - __main__ - INFO - 启动服务器...
+2025-07-10 18:47:09,497 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:47:09,508 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\zeiy\AppData\Roaming\Python\Python310\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-10 18:47:09,737 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:47:16,964 - app.main - INFO - 访问根路径
+2025-07-10 18:47:37,746 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 18:47:37,746 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 18:47:37,747 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 18:47:37,747 - __main__ - INFO - 启动服务器...
+2025-07-10 18:48:32,725 - app.routers.auth - INFO - 用户注册请求: 123455, 123@qq.com
+2025-07-10 18:48:32,738 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\zeiy\AppData\Roaming\Python\Python310\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-10 18:48:32,964 - app.routers.auth - INFO - 用户注册成功: 123455
+2025-07-10 18:48:32,974 - app.routers.auth - INFO - 用户登录请求: 123455
+2025-07-10 18:48:33,171 - app.routers.auth - INFO - 用户登录成功: 123455, 是管理员=False
+2025-07-10 18:49:53,811 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:49:54,026 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:54:22,293 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-10 18:54:22,482 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-10 18:54:30,699 - app.routers.auth - INFO - 用户登录请求: 123455
+2025-07-10 18:54:30,898 - app.routers.auth - INFO - 用户登录成功: 123455, 是管理员=False
+2025-07-10 18:56:29,891 - watchfiles.main - INFO - 1 change detected
+2025-07-10 18:56:53,594 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 18:56:53,594 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 18:56:53,594 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 18:56:53,594 - __main__ - INFO - 启动服务器...
+2025-07-10 18:57:07,698 - app.dependencies - WARNING - 未找到令牌中指定的用户: 123455
+2025-07-10 18:57:18,935 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 18:57:18,937 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123456
+2025-07-10 18:57:22,137 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 18:57:22,139 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123456
+2025-07-10 18:57:40,147 - app.routers.auth - INFO - 用户注册请求: 123456, 123@qq.com
+2025-07-10 18:57:40,401 - app.routers.auth - INFO - 用户注册成功: 123456
+2025-07-10 18:57:40,410 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 18:57:40,593 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=False
+2025-07-10 19:03:45,923 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 19:03:45,923 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 19:03:45,923 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 19:03:45,923 - __main__ - INFO - 启动服务器...
+2025-07-10 19:04:17,453 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 19:04:17,668 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123456
+2025-07-10 19:04:21,563 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 19:04:21,765 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=False
+2025-07-10 19:06:09,289 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 19:06:09,290 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 19:06:09,290 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 19:06:09,290 - __main__ - INFO - 启动服务器...
+2025-07-10 19:08:04,388 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 19:08:04,388 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 19:08:04,389 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 19:08:04,389 - __main__ - INFO - 启动服务器...
+2025-07-10 19:08:39,174 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-10 19:08:39,396 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=True
+2025-07-10 19:08:44,344 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-10 19:08:44,345 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-10 19:08:47,652 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-10 19:08:47,653 - app.routers.admin - INFO - 管理员 123456 请求邮件错误率统计
+2025-07-10 19:09:16,268 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 19:09:16,268 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 19:09:16,268 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 19:09:16,268 - __main__ - INFO - 启动服务器...
+2025-07-10 19:11:31,134 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-10 19:11:31,134 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-10 19:11:31,135 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-10 19:11:31,135 - __main__ - INFO - 启动服务器...
+2025-07-18 17:32:08,035 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:32:08,036 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:32:08,036 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:32:08,036 - __main__ - INFO - 启动服务器...
+2025-07-18 17:33:18,018 - app.routers.auth - INFO - 用户注册请求: fzl, fanzonglu@123.com
+2025-07-18 17:33:18,033 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-18 17:33:18,281 - app.routers.auth - INFO - 用户注册成功: fzl
+2025-07-18 17:33:18,293 - app.routers.auth - INFO - 用户登录请求: fzl
+2025-07-18 17:33:18,525 - app.routers.auth - INFO - 用户登录成功: fzl, 是管理员=False
+2025-07-18 17:33:59,977 - app.routers.game - INFO - 用户 fzl 提交关卡 1 的结果
+2025-07-18 17:33:59,992 - app.crud.player_record - INFO - 创建了玩家记录: user_id=3, level_id=1, score=3/6
+2025-07-18 17:33:59,993 - app.routers.game - INFO - 用户 fzl 完成关卡 1，得分: 3/6
+2025-07-18 17:34:08,574 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-18 17:34:08,868 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-18 17:34:11,969 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:34:11,970 - app.routers.admin - INFO - 管理员请求获取所有关卡
+2025-07-18 17:34:16,799 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:34:16,801 - app.routers.admin - INFO - 管理员 admin 请求邮件错误率统计
+2025-07-18 17:35:28,622 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:35:28,622 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:35:28,622 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:35:28,623 - __main__ - INFO - 启动服务器...
+2025-07-18 17:42:33,399 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:42:33,400 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:42:33,400 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:42:33,400 - __main__ - INFO - 启动服务器...
+2025-07-18 17:43:03,359 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:43:03,360 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:43:07,102 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:43:07,104 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-18 17:43:24,433 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:43:24,435 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:43:26,758 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:43:26,759 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:43:26,773 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:43:26,774 - app.routers.admin - INFO - Admin admin requested emails for level ID=1
+2025-07-18 17:43:50,494 - app.routers.auth - INFO - 用户登录请求: fzl
+2025-07-18 17:43:50,498 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-18 17:43:50,730 - app.routers.auth - INFO - 用户登录成功: fzl, 是管理员=False
+2025-07-18 17:44:24,472 - app.routers.game - INFO - 用户 fzl 提交关卡 1 的结果
+2025-07-18 17:44:24,496 - app.crud.player_record - INFO - 创建了玩家记录: user_id=3, level_id=1, score=3/6
+2025-07-18 17:44:24,500 - app.routers.game - INFO - 用户 fzl 完成关卡 1，得分: 3/6
+2025-07-18 17:44:39,041 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-18 17:44:39,311 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-18 17:44:42,091 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:42,091 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:44:43,477 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:43,478 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-18 17:44:50,280 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:50,280 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:44:51,059 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:51,061 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-18 17:44:53,013 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:53,015 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:44:53,804 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:44:53,805 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-18 17:47:29,308 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:47:29,308 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:47:29,308 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:47:29,308 - __main__ - INFO - 启动服务器...
+2025-07-18 17:48:04,826 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:48:04,828 - app.routers.admin - INFO - Admin requested all levels
+2025-07-18 17:48:05,839 - app.dependencies - INFO - 管理员访问: admin
+2025-07-18 17:48:05,840 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-18 17:52:40,052 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:52:40,052 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:52:40,053 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:52:40,053 - __main__ - INFO - 启动服务器...
+2025-07-18 17:52:40,891 - app.main - INFO - Starting application...
+2025-07-18 17:52:40,892 - app.main - INFO - Database tables verified/created successfully
+2025-07-18 17:53:40,816 - app.main - INFO - Starting application...
+2025-07-18 17:53:40,818 - app.main - INFO - Database tables verified/created successfully
+2025-07-18 17:53:51,696 - app.main - INFO - Starting application...
+2025-07-18 17:53:51,700 - app.database - INFO - Database backup created: ..\backups\sql_app_backup_20250718_175351.db
+2025-07-18 17:53:51,701 - app.main - INFO - Database backup created: ..\backups\sql_app_backup_20250718_175351.db
+2025-07-18 17:53:51,703 - app.main - INFO - Database tables verified/created successfully
+2025-07-18 17:53:51,711 - app.data.init - INFO - Admin user already exists, skipping creation
+2025-07-18 17:53:51,714 - app.data.init - INFO - Database already has 5 levels, skipping level initialization.
+2025-07-18 17:53:51,714 - app.main - INFO - Database initialization completed
+2025-07-18 17:54:49,523 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:54:49,523 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:54:49,523 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:54:49,524 - __main__ - INFO - 启动服务器...
+2025-07-18 17:54:50,346 - app.main - INFO - Starting application...
+2025-07-18 17:54:50,348 - app.database - INFO - Database backup created: ..\backups\sql_app_backup_20250718_175450.db
+2025-07-18 17:54:50,348 - app.main - INFO - Database backup created: ..\backups\sql_app_backup_20250718_175450.db
+2025-07-18 17:54:50,350 - app.main - INFO - Database tables verified/created successfully
+2025-07-18 17:54:50,357 - app.data.init - INFO - Admin user already exists, skipping creation
+2025-07-18 17:54:50,359 - app.data.init - INFO - Database already has 5 levels, skipping level initialization.
+2025-07-18 17:54:50,360 - app.main - INFO - Database initialization completed
+2025-07-18 17:57:10,478 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-18 17:57:10,478 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-18 17:57:10,478 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-18 17:57:10,479 - __main__ - INFO - 启动服务器...
+2025-07-19 09:37:54,394 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-19 09:37:54,395 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-19 09:37:54,399 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-19 09:37:54,400 - __main__ - INFO - 启动服务器...
+2025-07-19 09:38:38,366 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:38:38,368 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:38:40,375 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:38:40,376 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:39:01,139 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:01,140 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:39:07,559 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:07,560 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:39:08,408 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:08,409 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:39:21,799 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:21,801 - app.routers.admin - INFO - Admin admin created new level: 6
+2025-07-19 09:39:21,814 - app.crud.level - INFO - 创建了新关卡: 6 (order: 1)
+2025-07-19 09:39:21,830 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:21,831 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:39:23,820 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:23,821 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:39:23,831 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:23,833 - app.routers.admin - INFO - Admin admin requested emails for level ID=6
+2025-07-19 09:39:44,671 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:44,672 - app.routers.admin - INFO - Admin admin created new email: ss (Level ID=6)
+2025-07-19 09:39:44,688 - app.crud.email - INFO - 创建了新邮件: ss (level_id: 6)
+2025-07-19 09:39:44,697 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:44,698 - app.routers.admin - INFO - Admin admin requested emails for level ID=6
+2025-07-19 09:39:44,711 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:44,713 - app.routers.admin - INFO - Admin admin requested emails for level ID=6
+2025-07-19 09:39:52,888 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:52,888 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:39:54,770 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:54,771 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:39:55,573 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:39:55,574 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:40:28,083 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-19 09:40:28,084 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-19 09:40:28,084 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-19 09:40:28,084 - __main__ - INFO - 启动服务器...
+2025-07-19 09:41:20,420 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:20,421 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:41:25,059 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:25,060 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:41:26,362 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:26,363 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:41:47,580 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:47,581 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-19 09:41:50,274 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:50,275 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:41:53,950 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:53,951 - app.routers.admin - INFO - Admin requested all levels
+2025-07-19 09:41:53,962 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:41:53,963 - app.routers.admin - INFO - Admin admin requested emails for level ID=1
+2025-07-19 09:42:13,677 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:42:13,679 - app.routers.admin - INFO - Admin admin created new email: 11 (Level ID=1)
+2025-07-19 09:42:13,693 - app.crud.email - INFO - 创建了新邮件: 11 (level_id: 1)
+2025-07-19 09:42:13,704 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:42:13,705 - app.routers.admin - INFO - Admin admin requested emails for level ID=1
+2025-07-19 09:42:13,721 - app.dependencies - INFO - 管理员访问: admin
+2025-07-19 09:42:13,722 - app.routers.admin - INFO - Admin admin requested emails for level ID=1
+2025-07-19 09:43:06,196 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-19 09:43:06,196 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-19 09:43:06,196 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-19 09:43:06,196 - __main__ - INFO - 启动服务器...
+2025-07-19 09:43:46,942 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-19 09:43:46,980 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-19 09:43:47,265 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-20 13:10:01,038 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-20 13:10:01,038 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-20 13:10:01,038 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-20 13:10:01,038 - __main__ - INFO - 启动服务器...
+2025-07-20 13:10:01,819 - watchfiles.main - INFO - 9 changes detected
+2025-07-20 13:10:02,179 - watchfiles.main - INFO - 16 changes detected
+2025-07-20 13:12:20,175 - app.dependencies - WARNING - JWT令牌验证失败: Signature has expired.
+2025-07-20 13:12:28,986 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-20 13:12:29,201 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - admin
+2025-07-20 13:12:36,971 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-20 13:12:36,972 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-20 13:12:39,086 - app.routers.auth - INFO - 用户登录请求: 123
+2025-07-20 13:12:39,087 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123
+2025-07-20 13:13:36,523 - app.routers.auth - INFO - 用户登录请求: 123
+2025-07-20 13:13:36,524 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123
+2025-07-20 13:13:42,548 - app.routers.auth - INFO - 用户登录请求: 123
+2025-07-20 13:13:42,549 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123
+2025-07-20 13:13:55,429 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-20 13:13:55,603 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123456
+2025-07-20 13:13:58,123 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-20 13:13:58,300 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=True
+2025-07-20 13:17:21,803 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:17:21,804 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:17:51,377 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:17:51,377 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:17:52,775 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:17:52,776 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:17:55,139 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:17:55,140 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:17:55,314 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:17:55,315 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:18:41,008 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:18:41,011 - app.routers.admin - INFO - Admin 123456 updated email ID=1
+2025-07-20 13:18:41,013 - app.crud.email - INFO - 更新了邮件: ID=1
+2025-07-20 13:18:41,020 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:18:41,020 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:18:41,031 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:18:41,031 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:21:48,218 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:21:48,219 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:21:48,226 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:21:48,227 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:21:51,287 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:21:51,288 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:21:51,420 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:21:51,422 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:22:04,095 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:22:04,097 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:22:04,231 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:22:04,232 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:23:11,497 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:23:11,498 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:23:11,506 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:23:11,506 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:23:24,347 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:23:24,348 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:23:24,561 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:23:24,563 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:24:18,913 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:24:18,913 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:24:18,924 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:24:18,925 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:24:21,800 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:24:21,802 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:24:21,897 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:24:21,898 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:28:08,221 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:28:08,221 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:28:08,230 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:28:08,230 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:28:39,716 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:28:39,717 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:28:39,891 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:28:39,892 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:29:49,381 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:29:49,381 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:29:49,387 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:29:49,388 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:31:21,598 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:31:21,600 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:32:20,114 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:20,115 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:32:26,845 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:26,846 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:32:26,852 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:26,852 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:32:29,986 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:29,987 - app.routers.admin - INFO - Admin 123456 uploaded image: 121b77bc-048f-4fa2-84dc-028f3a69c485.png
+2025-07-20 13:32:30,076 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:32:30,439 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:32:39,209 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:39,209 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:32:41,496 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:41,496 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:32:41,569 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:41,570 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:32:46,141 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:32:46,142 - app.routers.admin - INFO - Admin 123456 uploaded image: b382814e-c78f-426b-9f83-30bd37131807.png
+2025-07-20 13:32:46,217 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:32:46,981 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:33:02,923 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:33:02,925 - app.routers.admin - INFO - Admin 123456 created new email: 123 (Level ID=1)
+2025-07-20 13:33:02,946 - app.crud.email - INFO - 创建了新邮件: 123 (level_id: 1)
+2025-07-20 13:33:02,954 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:33:02,954 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:33:02,968 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:33:02,968 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:33:14,720 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-20 13:33:14,898 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=True
+2025-07-20 13:39:13,421 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:13,421 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:39:20,011 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:20,011 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:39:20,098 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:20,099 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:39:26,846 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:26,848 - app.routers.admin - INFO - Admin 123456 uploaded image: 23cac6d8-c666-4f7b-90c0-366b5ff70461.png
+2025-07-20 13:39:26,944 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:39:27,553 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:39:28,342 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:28,342 - app.routers.admin - INFO - Admin 123456 updated email ID=36
+2025-07-20 13:39:28,359 - app.crud.email - INFO - 更新了邮件: ID=36
+2025-07-20 13:39:28,365 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:28,366 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:39:28,377 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:28,378 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:39:39,429 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:39,430 - app.routers.admin - INFO - Admin 123456 updated email ID=36
+2025-07-20 13:39:39,432 - app.crud.email - INFO - 更新了邮件: ID=36
+2025-07-20 13:39:39,439 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:39,440 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:39:39,455 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:39:39,456 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:39:50,019 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-20 13:39:50,200 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=True
+2025-07-20 13:40:52,858 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:40:52,859 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:40:54,276 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:40:54,280 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:41:40,115 - app.routers.game - INFO - 用户 123456 提交关卡 1 的结果
+2025-07-20 13:41:40,127 - app.crud.player_record - INFO - 创建了玩家记录: user_id=2, level_id=1, score=4/7
+2025-07-20 13:41:40,128 - app.routers.game - INFO - 用户 123456 完成关卡 1，得分: 4/7
+2025-07-20 13:41:45,709 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:41:45,710 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:41:46,926 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:41:46,926 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:43:19,805 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-20 13:43:19,805 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-20 13:43:19,805 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-20 13:43:19,805 - __main__ - INFO - 启动服务器...
+2025-07-20 13:44:22,567 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:44:22,569 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:44:24,228 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:44:24,229 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:46:05,849 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:46:05,850 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:46:06,362 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:46:06,363 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:48:19,858 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:48:21,010 - watchfiles.main - INFO - 5 changes detected
+2025-07-20 13:49:03,533 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:49:03,534 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:49:03,535 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-20 13:49:03,538 - app.crud.player_record - INFO - 找到 1 条玩家记录进行处理。
+2025-07-20 13:49:03,538 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-20 13:49:05,784 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:49:05,784 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:49:06,818 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:49:06,818 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:49:06,819 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-20 13:49:06,820 - app.crud.player_record - INFO - 找到 1 条玩家记录进行处理。
+2025-07-20 13:49:06,820 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-20 13:49:21,080 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:49:21,080 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:49:21,080 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-20 13:49:21,081 - app.crud.player_record - INFO - 找到 1 条玩家记录进行处理。
+2025-07-20 13:49:21,082 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-20 13:50:20,267 - watchfiles.main - INFO - 1 change detected
+2025-07-20 13:50:21,418 - watchfiles.main - INFO - 5 changes detected
+2025-07-20 13:50:38,637 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:50:38,638 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:50:38,638 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-20 13:50:38,642 - app.crud.player_record - INFO - 找到 1 条玩家记录进行处理。
+2025-07-20 13:50:38,643 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-20 13:50:51,969 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:50:51,970 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:50:53,050 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:50:53,051 - app.routers.admin - INFO - Admin 123456 requested email error rate statistics
+2025-07-20 13:50:53,051 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-20 13:50:53,054 - app.crud.player_record - INFO - 找到 1 条玩家记录进行处理。
+2025-07-20 13:50:53,054 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-20 13:51:09,962 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:09,964 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:51:15,323 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:15,324 - app.routers.admin - INFO - Admin 123456 updated level ID=1: Beginner Challenge1
+2025-07-20 13:51:15,376 - app.crud.level - INFO - 更新了关卡: ID=1, 名称=Beginner Challenge1
+2025-07-20 13:51:15,392 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:15,394 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:51:18,718 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:18,719 - app.routers.admin - INFO - Admin 123456 updated level ID=1: Beginner Challenge
+2025-07-20 13:51:18,731 - app.crud.level - INFO - 更新了关卡: ID=1, 名称=Beginner Challenge
+2025-07-20 13:51:18,747 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:18,747 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:51:20,225 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:20,226 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:51:20,315 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:20,316 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:29,170 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:29,174 - app.routers.admin - INFO - Admin 123456 updated email ID=1
+2025-07-20 13:51:29,188 - app.crud.email - INFO - 更新了邮件: ID=1
+2025-07-20 13:51:29,196 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:29,196 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:29,209 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:29,210 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:35,099 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:35,100 - app.routers.admin - INFO - Admin 123456 updated email ID=1
+2025-07-20 13:51:35,111 - app.crud.email - INFO - 更新了邮件: ID=1
+2025-07-20 13:51:35,117 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:35,117 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:35,129 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:35,130 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:38,895 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:38,896 - app.routers.admin - INFO - Admin 123456 updated email ID=1
+2025-07-20 13:51:38,910 - app.crud.email - INFO - 更新了邮件: ID=1
+2025-07-20 13:51:38,934 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:38,935 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:38,947 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:38,948 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:53,110 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:53,111 - app.routers.admin - INFO - Admin 123456 updated email ID=36
+2025-07-20 13:51:53,126 - app.crud.email - INFO - 更新了邮件: ID=36
+2025-07-20 13:51:53,134 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:53,134 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:51:53,147 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:51:53,148 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:52:03,630 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:03,631 - app.routers.admin - INFO - Admin 123456 updated email ID=36
+2025-07-20 13:52:03,644 - app.crud.email - INFO - 更新了邮件: ID=36
+2025-07-20 13:52:03,651 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:03,651 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:52:03,662 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:03,664 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1
+2025-07-20 13:52:50,557 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:50,558 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:52:57,860 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:57,860 - app.routers.admin - INFO - Admin 123456 created new level: 123
+2025-07-20 13:52:57,870 - app.crud.level - INFO - 创建了新关卡: 123 (order: 6)
+2025-07-20 13:52:57,884 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:52:57,885 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:53:00,485 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:53:00,485 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:53:00,663 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:53:00,664 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=6
+2025-07-20 13:53:05,504 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:53:05,504 - app.routers.admin - INFO - Admin requested all levels
+2025-07-20 13:53:07,635 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:53:07,636 - app.routers.admin - INFO - Admin 123456 deleted level ID=6
+2025-07-20 13:53:07,650 - app.crud.level - INFO - 删除了关卡: ID=6, 名称=123
+2025-07-20 13:53:07,661 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-20 13:53:07,662 - app.routers.admin - INFO - Admin requested all levels
+2025-07-24 14:49:12,109 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 14:49:12,110 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 14:49:12,110 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 14:49:12,110 - __main__ - INFO - 启动服务器...
+2025-07-24 14:52:46,833 - app.routers.auth - INFO - 用户登录请求: fzl
+2025-07-24 14:52:46,859 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-24 14:52:47,108 - app.routers.auth - INFO - 用户登录成功: fzl, 是管理员=False
+2025-07-24 14:53:21,624 - app.routers.game - INFO - 用户 fzl 提交关卡 1 的结果
+2025-07-24 14:53:21,646 - app.crud.player_record - INFO - 创建了玩家记录: user_id=3, level_id=1, score=4/7
+2025-07-24 14:53:21,648 - app.routers.game - INFO - 用户 fzl 完成关卡 1，得分: 4/7
+2025-07-24 14:54:33,695 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 14:54:33,696 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 14:54:33,696 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 14:54:33,697 - __main__ - INFO - 启动服务器...
+2025-07-24 14:55:23,681 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 14:55:23,682 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 14:55:23,682 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 14:55:23,682 - __main__ - INFO - 启动服务器...
+2025-07-24 14:56:02,543 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 14:56:02,544 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 14:56:02,544 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 14:56:02,545 - __main__ - INFO - 启动服务器...
+2025-07-24 14:57:14,132 - app.dependencies - INFO - 管理员访问: admin
+2025-07-24 14:57:14,133 - app.routers.admin - INFO - Admin requested all levels
+2025-07-24 14:57:20,842 - app.dependencies - INFO - 管理员访问: admin
+2025-07-24 14:57:20,843 - app.routers.admin - INFO - Admin requested all levels
+2025-07-24 14:57:22,290 - app.dependencies - INFO - 管理员访问: admin
+2025-07-24 14:57:22,291 - app.routers.admin - INFO - Admin admin requested email error rate statistics
+2025-07-24 14:57:22,291 - app.crud.player_record - INFO - 开始计算邮件错误率统计...
+2025-07-24 14:57:22,296 - app.crud.player_record - INFO - 找到 2 条玩家记录进行处理。
+2025-07-24 14:57:22,297 - app.crud.player_record - INFO - 成功生成 36 条邮件统计。
+2025-07-24 15:00:13,105 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:00:13,105 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:00:13,106 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:00:13,106 - __main__ - INFO - 启动服务器...
+2025-07-24 15:00:45,200 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:00:45,200 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:00:45,201 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:00:45,202 - __main__ - INFO - 启动服务器...
+2025-07-24 15:02:43,990 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:02:43,991 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:02:43,991 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:02:43,992 - __main__ - INFO - 启动服务器...
+2025-07-24 15:03:37,633 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:03:37,633 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:03:37,633 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:03:37,634 - __main__ - INFO - 启动服务器...
+2025-07-24 15:07:47,712 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:07:47,712 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:07:47,713 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:07:47,713 - __main__ - INFO - 启动服务器...
+2025-07-24 15:11:22,854 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:11:22,855 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:11:22,855 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:11:22,856 - __main__ - INFO - 启动服务器...
+2025-07-24 15:15:47,458 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:15:47,459 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:15:47,459 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:15:47,459 - __main__ - INFO - 启动服务器...
+2025-07-24 15:16:20,775 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:16:20,775 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:16:20,776 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:16:20,776 - __main__ - INFO - 启动服务器...
+2025-07-24 15:19:44,038 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:19:44,039 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:19:44,039 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:19:44,039 - __main__ - INFO - 启动服务器...
+2025-07-24 15:20:13,919 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:20:13,919 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:20:13,919 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:20:13,920 - __main__ - INFO - 启动服务器...
+2025-07-24 15:21:59,741 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:21:59,741 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:21:59,742 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:21:59,742 - __main__ - INFO - 启动服务器...
+2025-07-24 15:23:28,336 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:23:28,337 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:23:28,337 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:23:28,337 - __main__ - INFO - 启动服务器...
+2025-07-24 15:23:46,811 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:23:46,812 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:23:46,812 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:23:46,813 - __main__ - INFO - 启动服务器...
+2025-07-24 15:26:25,279 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:26:25,280 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:26:25,280 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:26:25,280 - __main__ - INFO - 启动服务器...
+2025-07-24 15:32:21,974 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:32:21,974 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:32:21,975 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:32:21,975 - __main__ - INFO - 启动服务器...
+2025-07-24 15:34:47,401 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:34:47,401 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:34:47,401 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:34:47,402 - __main__ - INFO - 启动服务器...
+2025-07-24 15:35:53,915 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:35:53,916 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:35:53,916 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:35:53,916 - __main__ - INFO - 启动服务器...
+2025-07-24 15:36:14,116 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:36:14,116 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:36:14,117 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:36:14,117 - __main__ - INFO - 启动服务器...
+2025-07-24 15:37:51,395 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:37:51,395 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:37:51,395 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:37:51,396 - __main__ - INFO - 启动服务器...
+2025-07-24 15:40:06,703 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:40:06,704 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:40:06,704 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:40:06,705 - __main__ - INFO - 启动服务器...
+2025-07-24 15:41:52,255 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:41:52,255 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:41:52,256 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:41:52,256 - __main__ - INFO - 启动服务器...
+2025-07-24 15:42:24,401 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:42:24,401 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:42:24,402 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:42:24,402 - __main__ - INFO - 启动服务器...
+2025-07-24 15:43:00,708 - app.routers.auth - INFO - 用户登录请求: admin
+2025-07-24 15:43:00,717 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "C:\Users\Alkaid\AppData\Local\Programs\Python\Python313\Lib\site-packages\passlib\handlers\bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2025-07-24 15:43:01,062 - app.routers.auth - INFO - 用户登录成功: admin, 是管理员=True
+2025-07-24 15:44:33,230 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:44:33,230 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:44:33,231 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:44:33,231 - __main__ - INFO - 启动服务器...
+2025-07-24 15:44:52,695 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:44:52,695 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:44:52,696 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:44:52,696 - __main__ - INFO - 启动服务器...
+2025-07-24 15:48:59,636 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:48:59,637 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:48:59,637 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:48:59,638 - __main__ - INFO - 启动服务器...
+2025-07-24 15:50:02,901 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:50:02,901 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:50:02,901 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:50:02,902 - __main__ - INFO - 启动服务器...
+2025-07-24 15:50:46,032 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:50:46,032 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:50:46,032 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:50:46,032 - __main__ - INFO - 启动服务器...
+2025-07-24 15:51:54,978 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:51:54,979 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:51:54,979 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:51:54,979 - __main__ - INFO - 启动服务器...
+2025-07-24 15:52:01,179 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:52:01,180 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:52:01,180 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:52:01,180 - __main__ - INFO - 启动服务器...
+2025-07-24 15:52:25,083 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:52:25,083 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:52:25,083 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:52:25,084 - __main__ - INFO - 启动服务器...
+2025-07-24 15:53:06,257 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:53:06,257 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:53:06,257 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:53:06,257 - __main__ - INFO - 启动服务器...
+2025-07-24 15:56:20,979 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-24 15:56:20,979 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-24 15:56:20,980 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-24 15:56:20,980 - __main__ - INFO - 启动服务器...
+2025-07-25 10:15:38,909 - __main__ - INFO - 启动 钓鱼邮件识别教学游戏 v1.0.0
+2025-07-25 10:15:38,909 - __main__ - INFO - 数据库URL: sqlite:///../sql_app.db
+2025-07-25 10:15:38,909 - __main__ - INFO - 服务器配置: host=0.0.0.0, port=8000, reload=True
+2025-07-25 10:15:38,909 - __main__ - INFO - 启动服务器...
+2025-07-25 10:15:39,637 - watchfiles.main - INFO - 9 changes detected
+2025-07-25 10:15:40,003 - watchfiles.main - INFO - 14 changes detected
+2025-07-25 10:21:21,395 - app.dependencies - WARNING - JWT令牌验证失败: Signature has expired.
+2025-07-25 10:21:39,957 - app.routers.auth - INFO - 用户登录请求: 123
+2025-07-25 10:21:39,987 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123
+2025-07-25 10:21:42,376 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:21:42,377 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:21:45,070 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:21:45,070 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:21:49,190 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:21:49,191 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:21:50,100 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:21:50,101 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:21:52,240 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:21:52,241 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:22:25,076 - app.routers.auth - INFO - 用户登录请求: 123
+2025-07-25 10:22:25,076 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123
+2025-07-25 10:22:26,969 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:22:26,971 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:22:28,706 - app.routers.auth - INFO - 用户登录请求: 123123
+2025-07-25 10:22:28,708 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123123
+2025-07-25 10:39:52,118 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-25 10:39:52,343 - app.routers.auth - WARNING - 登录失败: 用户名或密码错误 - 123456
+2025-07-25 10:39:55,088 - app.routers.auth - INFO - 用户登录请求: 123456
+2025-07-25 10:39:55,281 - app.routers.auth - INFO - 用户登录成功: 123456, 是管理员=True
+2025-07-25 10:57:38,478 - app.routers.game - INFO - 用户 123456 提交关卡 1 的结果
+2025-07-25 10:57:38,480 - app.routers.game - WARNING - 用户 123456 提交的邮件数量与关卡不符
+2025-07-25 10:58:10,274 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-25 10:58:10,276 - app.routers.admin - INFO - Admin requested all levels
+2025-07-25 10:58:15,280 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-25 10:58:15,280 - app.routers.admin - INFO - Admin requested all levels
+2025-07-25 10:58:15,353 - app.dependencies - INFO - 管理员访问: 123456
+2025-07-25 10:58:15,353 - app.routers.admin - INFO - Admin 123456 requested emails for level ID=1

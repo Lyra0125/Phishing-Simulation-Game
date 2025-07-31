@@ -1,13 +1,13 @@
 <template>
   <div class="email-management">
-    <el-page-header @back="goBack" :title="`返回关卡管理`" :content="`邮件管理 - ${levelName}`" />
+    <el-page-header @back="goBack" :title="`Back to Level Management`" :content="`Email Management - ${levelName}`" />
     
     <div class="email-management-content">
       <div class="top-actions">
-        <el-button type="primary" @click="openEmailDialog()" icon="Plus">新建邮件</el-button>
+        <el-button type="primary" @click="openEmailDialog()" icon="Plus">Create Email</el-button>
         <el-input 
           v-model="searchQuery" 
-          placeholder="搜索邮件..." 
+          placeholder="Search emails..." 
           class="search-input" 
           clearable 
           prefix-icon="Search"
@@ -17,11 +17,11 @@
       <el-card class="email-table-card">
         <template #header>
           <div class="card-header">
-            <h3>邮件列表</h3>
+            <h3>Email List</h3>
             <div class="email-stats">
-              <el-tag type="info">总计: {{ emails.length }}</el-tag>
-              <el-tag type="danger">钓鱼邮件: {{ phishingCount }}</el-tag>
-              <el-tag type="success">正常邮件: {{ normalCount }}</el-tag>
+              <el-tag type="info">Total: {{ emails.length }}</el-tag>
+              <el-tag type="danger">Phishing: {{ phishingCount }}</el-tag>
+              <el-tag type="success">Normal: {{ normalCount }}</el-tag>
             </div>
           </div>
         </template>
@@ -33,9 +33,9 @@
           border
           stripe
           highlight-current-row
-          empty-text="暂无邮件，请添加"
+          empty-text="No emails available, please add some"
         >
-          <el-table-column prop="subject" label="邮件主题" min-width="250" show-overflow-tooltip>
+          <el-table-column prop="subject" label="Email Subject" min-width="250" show-overflow-tooltip>
             <template #default="scope">
               <div class="email-subject">
                 <el-icon v-if="scope.row.is_phishing" class="warning-icon" color="#F56C6C"><WarningFilled /></el-icon>
@@ -43,22 +43,22 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="sender" label="发件人" min-width="200" show-overflow-tooltip></el-table-column>
-          <el-table-column prop="is_phishing" label="类型" width="120" align="center">
+          <el-table-column prop="sender" label="Sender" min-width="200" show-overflow-tooltip></el-table-column>
+          <el-table-column prop="is_phishing" label="Type" width="120" align="center">
             <template #default="scope">
               <el-tag :type="scope.row.is_phishing ? 'danger' : 'success'">
-                {{ scope.row.is_phishing ? '钓鱼邮件' : '正常邮件' }}
+                {{ scope.row.is_phishing ? 'Phishing' : 'Normal' }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="200" align="center">
+          <el-table-column label="Actions" width="200" align="center">
             <template #default="scope">
               <el-button-group>
                 <el-button size="small" type="primary" @click="openEmailDialog(scope.row)" icon="Edit">
-                  编辑
+                  Edit
                 </el-button>
                 <el-button size="small" type="danger" @click="handleDelete(scope.row.id)" icon="Delete">
-                  删除
+                  Delete
                 </el-button>
               </el-button-group>
             </template>
@@ -67,11 +67,12 @@
       </el-card>
     </div>
 
-    <!-- 新建/编辑邮件弹窗 -->
+    <!-- Create/Edit Email Dialog -->
     <el-dialog 
-      v-model="dialogVisible" 
-      :title="isEdit ? '编辑邮件' : '新建邮件'" 
-      width="60%" 
+      v-model="dialogVisible"
+      :title="isEdit ? 'Edit Email' : 'Create Email'"
+      width="60%"
+      @close="onDialogClose"
       destroy-on-close
       top="5vh"
     >
@@ -84,47 +85,49 @@
       >
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="发件人" prop="sender">
-              <el-input v-model="currentEmail.sender" placeholder="请输入发件人邮箱地址"></el-input>
+            <el-form-item label="Sender" prop="sender">
+              <el-input v-model="currentEmail.sender" placeholder="Please enter sender email address"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="邮件主题" prop="subject">
-              <el-input v-model="currentEmail.subject" placeholder="请输入邮件主题"></el-input>
+            <el-form-item label="Email Subject" prop="subject">
+              <el-input v-model="currentEmail.subject" placeholder="Please enter email subject"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
         
-        <el-form-item label="邮件内容" prop="content">
-          <el-input 
-            type="textarea" 
-            :rows="10" 
-            v-model="currentEmail.content" 
-            placeholder="请输入邮件内容"
-          ></el-input>
+        <el-form-item label="Email Content" prop="content">
+          <div class="editor-container" v-if="editorVisible">
+            <Ckeditor
+              :editor="editor"
+              v-model="currentEmail.content"
+              :config="editorConfig"
+              @ready="onEditorReady"
+            ></Ckeditor>
+          </div>
         </el-form-item>
         
-        <el-form-item label="邮件类型">
+        <el-form-item label="Email Type">
           <el-radio-group v-model="currentEmail.is_phishing">
-            <el-radio :label="false">正常邮件</el-radio>
-            <el-radio :label="true">钓鱼邮件</el-radio>
+            <el-radio :label="false">Normal Email</el-radio>
+            <el-radio :label="true">Phishing Email</el-radio>
           </el-radio-group>
         </el-form-item>
         
-        <el-form-item v-if="currentEmail.is_phishing" label="骗术揭秘" prop="phishing_clue">
+        <el-form-item v-if="currentEmail.is_phishing" label="Phishing Technique" prop="phishing_clue">
           <el-input 
             type="textarea" 
             :rows="4" 
             v-model="currentEmail.phishing_clue" 
-            placeholder="请描述这封钓鱼邮件的骗术特征，以便在游戏结束时向玩家展示"
+            placeholder="Please describe the phishing technique characteristics of this email for display to players at the end of the game"
           ></el-input>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="dialogVisible = false">取消</el-button>
+          <el-button @click="dialogVisible = false">Cancel</el-button>
           <el-button type="primary" @click="handleConfirm" :loading="submitting">
-            {{ isEdit ? '保存修改' : '创建邮件' }}
+            {{ isEdit ? 'Save Changes' : 'Create Email' }}
           </el-button>
         </div>
       </template>
@@ -133,11 +136,75 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, reactive } from 'vue';
+import { ref, onMounted, computed, reactive, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAdminStore } from '@/stores/admin';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { WarningFilled } from '@element-plus/icons-vue';
+import { Ckeditor } from '@ckeditor/ckeditor5-vue';
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import http from '@/utils/http'; // Import our configured axios instance
+
+// Custom Upload Adapter Plugin
+function MyCustomUploadAdapterPlugin(editor) {
+  editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+    return new MyUploadAdapter(loader);
+  };
+}
+
+class MyUploadAdapter {
+  constructor(loader) {
+    this.loader = loader;
+  }
+
+  upload() {
+    return this.loader.file.then(file => new Promise((resolve, reject) => {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      console.log('Starting custom upload for file:', file.name);
+
+      http.post('/api/admin/upload-image', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      }).then(response => {
+        if (response.data && response.data.url) {
+          // Return the full URL to the editor
+          const fullUrl = `http://localhost:8000${response.data.url}`;
+          console.log('Custom upload successful, full file URL:', fullUrl);
+          resolve({
+            default: fullUrl
+          });
+        } else {
+          console.error('Custom upload failed: Invalid response format.');
+          reject('Upload failed: Invalid response format.');
+        }
+      }).catch(error => {
+        console.error('Custom upload failed:', error);
+        reject('Upload failed');
+      });
+    }));
+  }
+
+  abort() {
+    // This method is called when the upload is aborted.
+    console.log('Custom upload aborted.');
+  }
+}
+
+const editor = ClassicEditor;
+const editorConfig = reactive({
+  toolbar: [
+    'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|',
+    'outdent', 'indent', '|', 'imageUpload', 'blockQuote', 'insertTable', 'undo', 'redo'
+  ],
+  table: {
+    contentToolbar: [ 'tableColumn', 'tableRow', 'mergeTableCells' ]
+  },
+  // Remove simpleUpload config and use our custom adapter
+  extraPlugins: [MyCustomUploadAdapterPlugin],
+});
 
 const route = useRoute();
 const router = useRouter();
@@ -154,25 +221,26 @@ const dialogVisible = ref(false);
 const isEdit = ref(false);
 const currentEmail = ref({});
 const emailForm = ref(null);
+const editorVisible = ref(false);
 
-// 表单验证规则
+// Form validation rules
 const formRules = {
   sender: [
-    { required: true, message: '请输入发件人', trigger: 'blur' },
-    { type: 'email', message: '请输入有效的邮箱地址', trigger: 'blur' }
+    { required: true, message: 'Please enter sender', trigger: 'blur' },
+    { type: 'email', message: 'Please enter a valid email address', trigger: 'blur' }
   ],
   subject: [
-    { required: true, message: '请输入邮件主题', trigger: 'blur' }
+    { required: true, message: 'Please enter email subject', trigger: 'blur' }
   ],
   content: [
-    { required: true, message: '请输入邮件内容', trigger: 'blur' }
+    { required: true, message: 'Please enter email content', trigger: 'blur' }
   ],
   phishing_clue: [
-    { required: true, message: '请输入骗术揭秘', trigger: 'blur' }
+    { required: true, message: 'Please enter phishing technique', trigger: 'blur' }
   ]
 };
 
-// 计算属性：过滤后的邮件列表
+// Computed property: Filtered email list
 const filteredEmails = computed(() => {
   if (!searchQuery.value) return emails.value;
   
@@ -183,11 +251,11 @@ const filteredEmails = computed(() => {
   );
 });
 
-// 计算钓鱼邮件和正常邮件的数量
+// Calculate phishing and normal email counts
 const phishingCount = computed(() => emails.value.filter(email => email.is_phishing).length);
 const normalCount = computed(() => emails.value.filter(email => !email.is_phishing).length);
 
-// 返回关卡管理页面
+// Return to level management page
 const goBack = () => {
   router.push({ name: 'AdminLevels' });
 };
@@ -211,12 +279,12 @@ const fetchLevelInfo = async () => {
       if (level) {
         levelName.value = level.name;
       } else {
-        levelName.value = `关卡 ${levelId.value}`;
+        levelName.value = `Level ${levelId.value}`;
       }
     }
   } catch (error) {
-    console.error('获取关卡信息失败:', error);
-    levelName.value = `关卡 ${levelId.value}`;
+    console.error('Failed to fetch level info:', error);
+    levelName.value = `Level ${levelId.value}`;
   }
 };
 
@@ -226,7 +294,7 @@ const fetchEmails = async () => {
     const result = await adminStore.fetchLevelEmails(levelId.value);
     emails.value = Array.isArray(result) ? result : [];
   } catch (error) {
-    ElMessage.error('获取邮件列表失败');
+    ElMessage.error('Failed to fetch email list');
     emails.value = [];
   } finally {
     loading.value = false;
@@ -241,7 +309,31 @@ const openEmailDialog = (email = null) => {
     isEdit.value = false;
     resetCurrentEmail();
   }
+  
   dialogVisible.value = true;
+  // Use nextTick to ensure the dialog's DOM is ready before rendering the editor
+  nextTick(() => {
+    editorVisible.value = true;
+  });
+};
+
+const onDialogClose = () => {
+  dialogVisible.value = false;
+  editorVisible.value = false; // Hide editor to ensure it's re-created next time
+};
+
+const onEditorReady = (editor) => {
+  console.log('CKEditor is ready.', editor);
+  // You can add more detailed event listeners here if needed
+  editor.plugins.get('FileRepository').on('createUploadAdapter', (evt) => {
+    const adapter = evt.adapter;
+    adapter.on('uploadComplete', (evt, { data }) => {
+      console.log('Upload complete:', data);
+    });
+    adapter.on('uploadAbort', (evt, { data }) => {
+      console.error('Upload aborted:', data);
+    });
+  });
 };
 
 const handleConfirm = async () => {
@@ -251,25 +343,35 @@ const handleConfirm = async () => {
     await emailForm.value.validate();
     submitting.value = true;
     
-    // 确保钓鱼邮件有骗术揭秘
+    // Ensure phishing email has a phishing clue
     if (currentEmail.value.is_phishing && !currentEmail.value.phishing_clue) {
-      ElMessage.warning('请为钓鱼邮件添加骗术揭秘');
+      ElMessage.warning('Please add a phishing technique clue for phishing emails');
       return;
     }
     
     if (isEdit.value) {
       await adminStore.updateEmail(currentEmail.value.id, currentEmail.value);
-      ElMessage.success('邮件更新成功');
+      ElMessage.success('Email updated successfully');
     } else {
       await adminStore.createEmail(currentEmail.value);
-      ElMessage.success('邮件创建成功');
+      ElMessage.success('Email created successfully');
     }
     
     dialogVisible.value = false;
     await fetchEmails();
   } catch (error) {
-    console.error('操作失败:', error);
-    ElMessage.error('操作失败: ' + (error.response?.data?.detail || error.message || '未知错误'));
+    // Enhanced error logging
+    console.error('Email operation failed. Full error object:', error);
+    if (error.response) {
+      console.error('Error response data:', error.response.data);
+      console.error('Error response status:', error.response.status);
+      console.error('Error response headers:', error.response.headers);
+    } else if (error.request) {
+      console.error('Error request data:', error.request);
+    } else {
+      console.error('Error message:', error.message);
+    }
+    ElMessage.error('Operation failed: ' + (error.response?.data?.detail || error.message || 'Unknown error'));
   } finally {
     submitting.value = false;
   }
@@ -277,21 +379,21 @@ const handleConfirm = async () => {
 
 const handleDelete = async (emailId) => {
   try {
-    await ElMessageBox.confirm('确定要删除这封邮件吗？此操作不可恢复。', '警告', {
-      confirmButtonText: '确定删除',
-      cancelButtonText: '取消',
+    await ElMessageBox.confirm('Are you sure you want to delete this email? This action cannot be undone.', 'Warning', {
+      confirmButtonText: 'Confirm Delete',
+      cancelButtonText: 'Cancel',
       type: 'warning',
       confirmButtonClass: 'el-button--danger'
     });
     
     loading.value = true;
     await adminStore.deleteEmail(emailId);
-    ElMessage.success('邮件删除成功');
+    ElMessage.success('Email deleted successfully');
     await fetchEmails();
   } catch (error) {
     if (error !== 'cancel') {
-      console.error('删除失败:', error);
-      ElMessage.error('删除失败: ' + (error.response?.data?.detail || error.message || '未知错误'));
+      console.error('Deletion failed:', error);
+      ElMessage.error('Deletion failed: ' + (error.response?.data?.detail || error.message || 'Unknown error'));
     }
   } finally {
     loading.value = false;
@@ -357,4 +459,13 @@ onMounted(async () => {
   display: flex;
   justify-content: flex-end;
 }
-</style> 
+
+.editor-container {
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+}
+
+:deep(.ck-editor__editable) {
+  min-height: 250px;
+}
+</style>

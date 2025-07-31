@@ -1,26 +1,26 @@
 @echo off
 chcp 65001 > nul
 echo.
-echo [钓鱼邮件识别教学游戏] 启动完整应用 (后端 + 前端)...
+echo [Phishing Email Recognition Teaching Game] Starting complete application (backend + frontend)...
 echo.
 
-REM 设置项目根目录
+REM Set project root directory
 cd /d "%~dp0"
 
-echo [INFO] 在新窗口中启动后端服务器...
+echo [INFO] Starting backend server in new window...
 start "Backend Server" cmd /k "start_backend.bat"
 
-echo [INFO] 等待后端初始化 (5 秒)...
+echo [INFO] Waiting for backend initialization (5 seconds)...
 timeout /t 5 /nobreak
 
-echo [INFO] 在新窗口中启动前端服务器...
+echo [INFO] Starting frontend server in new window...
 start "Frontend Server" cmd /k "start_frontend.bat"
 
 echo.
-echo [SUCCESS] 两个服务器正在不同窗口中启动
-echo   - 后端将在: http://localhost:8000
-echo   - 前端将在: http://localhost:8080
-echo   - 前端开发环境启动可能需要几分钟，请耐心等待
+echo [SUCCESS] Both servers are starting in separate windows
+echo   - Backend will be at: http://localhost:8000
+echo   - Frontend will be at: http://localhost:8080
+echo   - Frontend development environment startup may take several minutes, please be patient
 echo.
-echo [INFO] 您可以关闭此窗口，服务器将继续在其各自窗口中运行
+echo [INFO] You can close this window, the servers will continue running in their respective windows
 echo.

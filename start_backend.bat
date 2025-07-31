@@ -1,25 +1,25 @@
 @echo off
 chcp 65001 > nul
-echo 正在启动钓鱼邮件识别教学游戏后端服务...
+echo Starting Phishing Email Recognition Teaching Game backend service...
 echo.
 
 cd /d "%~dp0backend"
 
-REM 初始化数据库（如果需要）
-echo [INFO] 正在初始化数据库...
+REM Initialize database (if needed)
+echo [INFO] Initializing database...
 python init_db.py
 if %errorlevel% neq 0 (
-    echo [ERROR] 数据库初始化失败
+    echo [ERROR] Database initialization failed
     pause
     exit /b 1
 )
-echo [SUCCESS] 数据库初始化完成
+echo [SUCCESS] Database initialization completed
 
-REM 启动FastAPI服务
-echo [INFO] 正在启动后端服务...
+REM Start FastAPI service
+echo [INFO] Starting backend service...
 python app.py
 if %errorlevel% neq 0 (
-    echo [ERROR] 后端服务启动失败
+    echo [ERROR] Backend service startup failed
     pause
     exit /b 1
 )

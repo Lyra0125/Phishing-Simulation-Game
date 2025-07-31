@@ -4,30 +4,36 @@ import router from './router'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
+import en from 'element-plus/es/locale/lang/en'
 
-// 导入Element Plus图标
+// Import i18n config
+import i18n from './i18n'
+
+// Import Element Plus icons
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
-// 创建Vue应用
+// Create Vue app
 const app = createApp(App)
 
-// 注册所有Element Plus图标
+// Register all Element Plus icons
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
   app.component(`ElIcon${key}`, component)
 }
 
-// 使用Pinia状态管理
+// Use Pinia for state management
 const pinia = createPinia()
 app.use(pinia)
 
-// 使用Vue Router
+// Use Vue Router
 app.use(router)
 
-// 使用Element Plus并设置为中文
+// Use i18n
+app.use(i18n)
+
+// Use Element Plus with English language
 app.use(ElementPlus, {
-  locale: zhCn
+  locale: en
 })
 
-// 挂载应用
+// Mount the app
 app.mount('#app') 

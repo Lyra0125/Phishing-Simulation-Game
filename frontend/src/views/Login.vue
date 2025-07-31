@@ -1,7 +1,7 @@
 <template>
   <div class="login-container">
     <div class="login-card">
-      <h2 class="title">登录</h2>
+      <h2 class="title">{{ $t('auth.login') }}</h2>
       <el-form
         ref="loginFormRef"
         :model="loginForm"
@@ -9,15 +9,15 @@
         label-position="top"
         @submit.prevent="handleLogin"
       >
-        <el-form-item label="用户名" prop="username">
-          <el-input v-model="loginForm.username" placeholder="请输入用户名" />
+        <el-form-item :label="$t('auth.username')" prop="username">
+          <el-input v-model="loginForm.username" :placeholder="$t('auth.enterUsername')" />
         </el-form-item>
         
-        <el-form-item label="密码" prop="password">
+        <el-form-item :label="$t('auth.password')" prop="password">
           <el-input
             v-model="loginForm.password"
             type="password"
-            placeholder="请输入密码"
+            :placeholder="$t('auth.enterPassword')"
             show-password
           />
         </el-form-item>
@@ -29,15 +29,15 @@
             @click="handleLogin"
             class="login-button pulse-button"
           >
-            登录
+            {{ $t('auth.login') }}
           </el-button>
         </div>
       </el-form>
       
       <div class="form-footer">
         <p>
-          还没有账号？
-          <router-link to="/register" class="animated-link">立即注册</router-link>
+          {{ $t('auth.noAccount') }}
+          <router-link to="/register" class="animated-link">{{ $t('auth.registerNow') }}</router-link>
         </p>
       </div>
     </div>
@@ -49,6 +49,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'LoginView',
@@ -57,30 +58,31 @@ export default {
     const router = useRouter()
     const route = useRoute()
     const authStore = useAuthStore()
+    const { t } = useI18n()
     const loginFormRef = ref(null)
     const loading = ref(false)
     
-    // 登录表单数据
+    // Login form data
     const loginForm = reactive({
       username: '',
       password: ''
     })
     
-    // 表单验证规则
-    const rules = {
+    // Form validation rules
+    const rules = reactive({
       username: [
-        { required: true, message: '请输入用户名', trigger: 'blur' },
-        { min: 3, max: 20, message: '用户名长度应为3-20个字符', trigger: 'blur' }
+        { required: true, message: t('auth.usernameRequired'), trigger: 'blur' },
+        { min: 3, max: 20, message: t('auth.usernameLength'), trigger: 'blur' }
       ],
       password: [
-        { required: true, message: '请输入密码', trigger: 'blur' },
-        { min: 6, max: 20, message: '密码长度应为6-20个字符', trigger: 'blur' }
+        { required: true, message: t('auth.passwordRequired'), trigger: 'blur' },
+        { min: 6, max: 20, message: t('auth.passwordLength'), trigger: 'blur' }
       ]
-    }
+    })
     
-    // 登录处理函数
+    // Login handler function
     const handleLogin = async () => {
-      // 表单验证
+      // Form validation
       if (!loginFormRef.value) return
       
       await loginFormRef.value.validate(async (valid) => {
@@ -88,21 +90,21 @@ export default {
           loading.value = true
           
           try {
-            // 调用登录接口
+            // Call login API
             const result = await authStore.login(loginForm.username, loginForm.password)
             
             if (result.success) {
-              ElMessage.success('登录成功')
+              ElMessage.success(t('auth.loginSuccess'))
               
-              // 如果有重定向地址，则跳转到重定向地址
+              // If there's a redirect address, navigate to it
               const redirectPath = route.query.redirect || '/game/levels'
               router.push(redirectPath)
             } else {
               ElMessage.error(result.message)
             }
           } catch (error) {
-            console.error('登录失败:', error)
-            ElMessage.error('登录失败，请稍后再试')
+            console.error('Login failed:', error)
+            ElMessage.error(t('auth.loginFailed'))
           } finally {
             loading.value = false
           }
@@ -241,5 +243,11 @@ export default {
 
 .animated-link:hover {
   color: #66b1ff;
+}
+
+.language-select {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
 }
 </style> 

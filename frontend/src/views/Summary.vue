@@ -1,9 +1,9 @@
 <template>
   <div class="summary-container">
     <div class="summary-card">
-      <h1 class="summary-title">火眼金睛 - 挑战总结</h1>
+      <h1 class="summary-title">Eagle Eye - Challenge Summary</h1>
       
-      <p class="summary-thankyou">感谢您参与挑战！希望这次的经历能帮助您更好地识别网络中的钓鱼邮件。</p>
+      <p class="summary-thankyou">Thank you for participating in the challenge! We hope this experience helps you better identify phishing emails in cyberspace.</p>
       
       <div v-if="loading" class="loading-spinner" v-loading="loading"></div>
       
@@ -14,29 +14,29 @@
           <el-col :span="8">
             <div class="stat-item">
               <div class="stat-value">{{ summary.total_correct }}</div>
-              <div class="stat-label">总计正确</div>
+              <div class="stat-label">Total Correct</div>
             </div>
           </el-col>
           <el-col :span="8">
             <div class="stat-item">
               <div class="stat-value">{{ summary.total_played }}</div>
-              <div class="stat-label">总计判断</div>
+              <div class="stat-label">Total Judgments</div>
             </div>
           </el-col>
           <el-col :span="8">
             <div class="stat-item">
               <div class="stat-value primary">{{ accuracy }}%</div>
-              <div class="stat-label">总体正确率</div>
+              <div class="stat-label">Overall Accuracy</div>
             </div>
           </el-col>
         </el-row>
         
-        <h2 class="level-title">各关卡战绩</h2>
+        <h2 class="level-title">Level Performance</h2>
         <el-table :data="summary.level_records" class="level-table" stripe>
-          <el-table-column prop="level_name" label="关卡名称" min-width="150"></el-table-column>
-          <el-table-column prop="correct_count" label="正确数" width="100" align="center"></el-table-column>
-          <el-table-column prop="total_count" label="总数" width="100" align="center"></el-table-column>
-          <el-table-column label="正确率" width="120" align="center">
+          <el-table-column prop="level_name" label="Level Name" min-width="150"></el-table-column>
+          <el-table-column prop="correct_count" label="Correct" width="100" align="center"></el-table-column>
+          <el-table-column prop="total_count" label="Total" width="100" align="center"></el-table-column>
+          <el-table-column label="Accuracy" width="120" align="center">
             <template #default="scope">
               <span>{{ calculateLevelAccuracy(scope.row.correct_count, scope.row.total_count) }}%</span>
             </template>
@@ -45,8 +45,8 @@
       </div>
 
       <div class="summary-actions">
-        <el-button type="primary" @click="playAgain">再玩一次</el-button>
-        <el-button @click="goHome">返回首页</el-button>
+        <el-button type="primary" @click="playAgain">Play Again</el-button>
+        <el-button @click="goHome">Back to Home</el-button>
       </div>
     </div>
   </div>
@@ -98,7 +98,7 @@ const goHome = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 60px); /* 减去header高度 */
+  min-height: calc(100vh - 60px); /* Subtract header height */
   background-color: #f5f7fa;
   padding: 20px;
 }

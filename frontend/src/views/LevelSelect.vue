@@ -1,9 +1,9 @@
 <template>
   <div class="level-select-container">    
-    <h1 class="page-title">选择挑战关卡</h1>
+    <h1 class="page-title">{{ $t('levelSelect.title') }}</h1>
     
     <div class="level-list" v-loading="loading">
-      <el-empty v-if="levels.length === 0 && !loading" description="暂无关卡"></el-empty>
+      <el-empty v-if="levels.length === 0 && !loading" :description="$t('levelSelect.noLevels')"></el-empty>
       
       <el-row :gutter="20">
         <el-col :xs="24" :sm="12" :md="8" :lg="6" v-for="level in levels" :key="level.id">
@@ -15,7 +15,7 @@
               <h3 class="level-name">{{ level.name }}</h3>
               <p class="level-description">{{ level.description }}</p>
               <div class="level-footer">
-                <el-button type="primary" class="play-button" @click.stop="selectLevel(level)">开始挑战</el-button>
+                <el-button type="primary" class="play-button" @click.stop="selectLevel(level)">{{ $t('levelSelect.startChallenge') }}</el-button>
               </div>
             </div>
           </el-card>
@@ -39,6 +39,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useGameStore } from '@/stores/game'
+import { useI18n } from 'vue-i18n'
 
 export default {
   name: 'LevelSelect',
@@ -46,12 +47,13 @@ export default {
   setup() {
     const router = useRouter()
     const gameStore = useGameStore()
+    const { t } = useI18n()
     
     const levels = ref([])
     const loading = ref(false)
     const error = ref('')
     
-    // 获取所有关卡
+    // Get all levels
     const fetchLevels = async () => {
       loading.value = true
       error.value = ''
@@ -62,22 +64,22 @@ export default {
         if (result.success) {
           levels.value = result.levels
         } else {
-          error.value = result.message
+          error.value = result.message || t('levelSelect.fetchError')
         }
       } catch (err) {
-        console.error('获取关卡失败:', err)
-        error.value = '获取关卡失败，请稍后再试'
+        console.error('Failed to fetch levels:', err)
+        error.value = t('levelSelect.fetchError')
       } finally {
         loading.value = false
       }
     }
     
-    // 选择关卡
+    // Select level
     const selectLevel = (level) => {
       router.push(`/game/play/${level.id}`)
     }
     
-    // 组件挂载时获取关卡
+    // Fetch levels when component is mounted
     onMounted(() => {
       fetchLevels()
     })
