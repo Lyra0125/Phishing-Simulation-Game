@@ -144,6 +144,7 @@ import { WarningFilled } from '@element-plus/icons-vue';
 import { Ckeditor } from '@ckeditor/ckeditor5-vue';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import http from '@/utils/http'; // Import our configured axios instance
+import { API_BASE_URL } from '@/utils/config'
 
 // Custom Upload Adapter Plugin
 function MyCustomUploadAdapterPlugin(editor) {
@@ -171,7 +172,7 @@ class MyUploadAdapter {
       }).then(response => {
         if (response.data && response.data.url) {
           // Return the full URL to the editor
-          const fullUrl = `http://localhost:8000${response.data.url}`;
+          const fullUrl = new URL(response.data.url, API_BASE_URL).href;
           console.log('Custom upload successful, full file URL:', fullUrl);
           resolve({
             default: fullUrl

@@ -22,3 +22,7 @@
 [2025-07-31 23:55:16] [FRONTEND] ERROR: Failed to start frontend server. Error code: -9
 [2025-07-31 23:55:16] [ERROR] Error occurred during startup, please check log file
 [2025-07-31 23:55:16] [INFO] If the problem persists, please contact technical support
+[2025-09-01 16:48:50] [INFO] Current directory: C:\Users\Alkaid\Desktop\gamefinal\frontend
+[2025-09-01 16:48:50] [FRONTEND] Installing dependencies...
+[2025-09-01 16:48:57] [INFO] Current directory: C:\Users\Alkaid\Desktop\gamefinal\frontend
+[2025-09-01 16:48:57] [FRONTEND] Installing dependencies...

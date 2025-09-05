@@ -3827,3 +3827,9 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 2025-08-01 01:49:07,197 - __main__ - INFO - --- Starting database setup ---
 2025-08-01 01:49:07,198 - __main__ - INFO - Database file found at '/root/code/game/backend/../sql_app.db'. Skipping initialization.
 2025-08-01 01:49:07,198 - __main__ - INFO - --- Database setup skipped ---
+2025-09-01 16:48:54,215 - __main__ - INFO - --- Starting database setup ---
+2025-09-01 16:48:54,216 - __main__ - INFO - Database file found at 'C:\Users\Alkaid\Desktop\gamefinal\backend\..\sql_app.db'. Skipping initialization.
+2025-09-01 16:48:54,216 - __main__ - INFO - --- Database setup skipped ---
+2025-09-01 16:48:54,267 - __main__ - INFO - --- Starting database setup ---
+2025-09-01 16:48:54,267 - __main__ - INFO - Database file found at 'C:\Users\Alkaid\Desktop\gamefinal\backend\..\sql_app.db'. Skipping initialization.
+2025-09-01 16:48:54,268 - __main__ - INFO - --- Database setup skipped ---
